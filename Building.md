@@ -19,15 +19,15 @@ These instructions describe building and installing IBAMR and its required third
 
 ## Third-party libraries
 
-### Boost
+### [Boost](http://www.boost.org)
 
 **NOTE:** A minimal subset of Boost 1.53 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
 
-### Eigen
+### [Eigen](http://eigen.tuxfamily.org)
 
 **NOTE:** Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Eigen with IBAMR.
 
-### HDF5
+### [HDF5](http://www.hdfgroup.org/HDF5)
 
 We recommend using the latest available version of HDF5 (currently 1.8.12), but any version of HDF5 1.6 or 1.8 is likely to work with IBAMR.
 
@@ -45,7 +45,7 @@ We recommend using the latest available version of HDF5 (currently 1.8.12), but 
     make check
     make install
 
-### Silo
+### [Silo](https://wci.llnl.gov/codes/silo)
 
 We recommend using the latest available version of Silo (currently 4.9.1), but earlier versions of Silo are also likely to work with IBAMR.
 
@@ -61,11 +61,11 @@ We recommend using the latest available version of Silo (currently 4.9.1), but e
     make
     make install
 
-### muParser
+### [muParser](http://muparser.beltoforion.de)
 
 **NOTE:** A patched version of muParser 2.2.3 is bundled with IBAMR and installed automatically by IBAMR `configure`. It is also possible to use an external installation of muParser with IBAMR.
 
-### OpenMPI
+### [OpenMPI](http://www.open-mpi.org)
 
 IBAMR requires that MPI be available but does not require the use of a specific MPI library. We recommend using the most recent stable version of OpenMPI.
 
@@ -94,7 +94,7 @@ IBAMR requires that MPI be available but does not require the use of a specific 
 
 to your `~/.profile` file.
 
-### PETSc
+### [PETSc](http://www.mcs.anl.gov/petsc/petsc-as)
 
 IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels).
 
@@ -155,7 +155,7 @@ Finally, configure and compile an optimized build of PETSc:
 
 to your `~/.profile` file.
 
-### SAMRAI
+### [SAMRAI](https://computation.llnl.gov/casc/SAMRAI)
 
 IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the use of SAMRAI 2.4.4.
 
