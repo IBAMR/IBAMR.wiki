@@ -2,6 +2,8 @@
 
 These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. These instructions can be used with minimal modification on a system running OS X.
 
+IBAMR `configure` is now able to detect the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and <i>hypre</i>. IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc. Users are not required to specify the presence of libraries provided by PETSc when running IBAMR `configure`.
+
 ## General notes
 
 - You must have a Fortran compiler installed in order to build IBAMR; one option is to install and use `gfortran`.
@@ -234,7 +236,7 @@ First, download the IBAMR code:
     cd $HOME/sfw
     mkdir ibamr
     cd ibamr
-    git clone https://github.com/IBAMR/IBAMR.git
+    git clone https://github.com/IBAMR/IBAMR.git IBAMR
 
 Next, configure and compile a debugging build of IBAMR:
 
@@ -251,7 +253,6 @@ Next, configure and compile a debugging build of IBAMR:
       CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
       FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
-      --with-hypre=$PETSC_DIR/$PETSC_ARCH \
       --with-samrai=$HOME/sfw/samrai/2.4.4/linux-dbg \
       --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
       --with-silo=$HOME/sfw/linux/silo/4.9.1
@@ -279,7 +280,6 @@ Next, configure and compile an optimized build of IBAMR:
       CXXFLAGS="-O3 -Wall" \
       FCFLAGS="-O3 -Wall" \
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
-      --with-hypre=$PETSC_DIR/$PETSC_ARCH \
       --with-samrai=$HOME/sfw/samrai/2.4.4/linux-opt \
       --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
       --with-silo=$HOME/sfw/linux/silo/4.9.1
