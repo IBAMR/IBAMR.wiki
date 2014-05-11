@@ -1,16 +1,21 @@
 # Building IBAMR
 
-These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. These instructions can be used with minimal modification on a system running OS X.
+These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system.  Minimal modifications should be required for similar operating systems.
 
-**NOTE:** IBAMR `configure` is now able to detect the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and <i>hypre</i>. IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc. Users are not required to specify the presence of libraries provided by PETSc when running IBAMR `configure`.
+**Assumptions:**
+- All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.
+- `bash` is being used as your shell.  Minor changes will be required for other shells such as `csh` or `tcsh`.  Specifically, replace commands of the form `export NAME=value` with `setenv NAME value`.
+
+**NOTE:** IBAMR `configure` detects the presence of required third-party libraries provided by PETSc.  Currently, these include HDF5 and *hypre*.  IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc.  When running IBAMR `configure`, users are not required to specify configuration flags for libraries provided by PETSc.
 
 ## General notes
 
-- You must have a Fortran compiler installed in order to build IBAMR; one option is to install and use `gfortran`.
-- Whatever set of compilers you choose, it is **very important** to use consistent choices of C++ and Fortran compilers.
-- It is also **very important** to use consistent MPI C/C++ compilers when building PETSc, <i>hypre</i>, SAMRAI, and IBAMR.
-- The following instructions assume that all of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR, which will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.
-- The following instructions assume that you are using `bash` as your shell; minor changes will be required for other shells such as `csh` or `tcsh`.  Specifically, replace commands of the `export NAME=value` with `setenv NAME value`.
+- A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
+- Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
+- Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
+- SAMRAI **must** be patched to work properly with IBAMR.  See instructions below.
+- SAMRAI **must** be configured with the flag `--enable-implicit-template-instantiation`.
+- Debugging builds should be used when developing new models or code. Use optimized builds of PETSc, SAMRAI, and IBAMR only for production runs (i.e., after all model or method development work has been completed).
 
 ## Third-party libraries
 
