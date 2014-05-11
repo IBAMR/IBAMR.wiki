@@ -4,13 +4,13 @@
 
 The number of grid cells on the coarsest (level 0) grid must be a power of two in each coordinate direction. (This restriction is imposed by the *hypre* multigrid solvers.)
 
-**Is it possible to display fluid markers in !VisIt?**
+**Is it possible to display fluid markers in VisIt?**
 
-IBAMR doesn't output markers in !VisIt right now. We are working on adding support for markers, but the initial version of this will be simply a collection of moving points, and the points will need to be seeded at the beginning of a simulation.
+IBAMR doesn't output markers in VisIt right now. We are working on adding support for markers, but the initial version of this will be simply a collection of moving points, and the points will need to be seeded at the beginning of a simulation.
 
-A better solution would be to generate marker traces via some kind of post-processing tool. It may be possible to do this within !VisIt. This is not the best solution for the newer staggered-grid AMR solver, however, because !VisIt does not presently support staggered-grid vector fields.
+A better solution would be to generate marker traces via some kind of post-processing tool. It may be possible to do this within VisIt. This is not the best solution for the newer staggered-grid AMR solver, however, because VisIt does not presently support staggered-grid vector fields.
 
-An alternative would be to develop a stand-alone post-processor that uses the native SAMRAI data files to advect one or more "clouds" of marker particles. It is possible to write the results in a !VisIt-readable format that will allow the visualization of marker traces.
+An alternative would be to develop a stand-alone post-processor that uses the native SAMRAI data files to advect one or more "clouds" of marker particles. It is possible to write the results in a VisIt-readable format that will allow the visualization of marker traces.
 
 Please contact `griffith at cims dot nyu dot edu` if you are interested in pursuing this.
 
@@ -32,7 +32,7 @@ A ".mass" file is used to specify any additional mass associated with the IB poi
 
 **How can I have time-dependent target point locations?**
 
-Take a look at https://ibamr.googlecode.com/svn/examples/moving_plates. 
+Take a look at https://ibamr.googlecode.com/svn/examples/moving_plates.
 This example is for the specific case of time-dependent target point locations. The linked code has a routine (`update_target_point_positions`) that loops over the local IB points (i.e., the IB points that are "local to the processor"). The pseudo-code is roughly:
 
 <code>
@@ -157,4 +157,4 @@ Although these timestep restrictions result from the stiff springs and beams ass
 
 **Why are there pressure initial conditions?**
 
-Pressure initial conditions are only for purposes of !VisIt output --- pressure initial conditions are not used in any way by any of the fluid solver.
+Pressure initial conditions are only for purposes of VisIt output --- pressure initial conditions are not used in any way by any of the fluid solver.
