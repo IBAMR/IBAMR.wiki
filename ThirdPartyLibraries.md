@@ -17,16 +17,18 @@
 
 ## Plan of attack
 
+Where possible, use a package manager to install available third-party libraries.
+
 First, download and install the serial libraries:
 - [HDF5](http://www.hdfgroup.org/HDF5), a general purpose library and file format for storing scientific data,
 - [Silo](https://wci.llnl.gov/codes/silo), a general purpose library and file format for storing scientific data for visualization and post-processing, and
 - [Boost](http://www.boost.org), a collection of C++ standard libraries.
 
-The build process for HDF5 and Silo follows the "`configure`, `make`, `make install`" paradigm.  Boost does not need to be installed and can simply be unpacked in place.  IBAMR development and testing occurs with HDF5 1.8.12, Silo 4.9.1, and Boost 1.53, although earlier versions are likely to work.
+The build process for HDF5 and Silo follows the `configure`, `make`, `make install` paradigm.  Boost does not need to be installed and can simply be unpacked in place.  IBAMR generally supports the latest versions of HDF5, Silo, and Boost, although earlier versions are likely to work.
 
-Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Instructions on building PETSc are available from: http://www.mcs.anl.gov/petsc/petsc-as/documentation/installation.html.  PETSc's build system can also automatically install MPI, BLAS/LAPACK, and *hypre*.  If you have PETSc build *hypre*, PETSc will install *hypre* in the directory `PETSC_DIR``/``PETSC_ARCH`.  IBAMR is currently used and tested with PETSc 3.3.X and 3.4.X.
+Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Instructions on building PETSc are available from: http://www.mcs.anl.gov/petsc/petsc-as/documentation/installation.html.  PETSc's build system can also automatically install MPI, BLAS/LAPACK, and *hypre*.  If you have PETSc build *hypre*, PETSc will install *hypre* in the directory `PETSC_DIR/PETSC_ARCH`.  IBAMR is currently used and tested with PETSc 3.3.X and 3.4.X.
 
-Next, if you do not have PETSc build *hypre*, download and install [hypre](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR is currently used and tested with *hypre* 2.9.0b, although earlier versions are likely to work.
+Next, if you do not have PETSc build *hypre*, download and install [*hypre*](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR generally supports the latest versions *hypre* 2.9.0b, although earlier versions are likely to work.
 
 Finally, download [SAMRAI](https://computation-rnd.llnl.gov/SAMRAI).  IBAMR uses SAMRAI 2.4.4.  Before building SAMRAI, it is necessary to patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz).  To unpack and patch SAMRAI, do:
 
@@ -40,4 +42,4 @@ Next, configure and build SAMRAI.  SAMRAI **must** be configured with the flag `
 
 ## Getting help
 
-If you experience difficulties building any of the required third-party libraries, please attempt to contact the maintainers of those libraries. You may also contact the [IBAMR Users](http://groups.google.com/group/ibamr-users) or [IBAMR Developers](http://groups.google.com/group/ibamr-dev) Google Groups for further assistance.
+If you experience difficulties building any of the required third-party libraries, please attempt to contact the maintainers of those libraries, or request help through the [IBAMR Users](http://groups.google.com/group/ibamr-users) or [IBAMR Developers](http://groups.google.com/group/ibamr-dev) Google Groups.
