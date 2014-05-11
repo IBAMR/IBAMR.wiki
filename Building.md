@@ -1,6 +1,6 @@
-# Instructions on building IBAMR on a system running Linux or OS X.
+# Building IBAMR
 
-# Building IBAMR on a System Running Linux or OS X
+These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. These instructions can be used with minimal modification on a system running OS X.
 
 ## General notes
 
