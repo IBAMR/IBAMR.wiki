@@ -2,7 +2,7 @@
 
 These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. These instructions can be used with minimal modification on a system running OS X.
 
-IBAMR `configure` is now able to detect the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and <i>hypre</i>. IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc. Users are not required to specify the presence of libraries provided by PETSc when running IBAMR `configure`.
+**NOTE:** IBAMR `configure` is now able to detect the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and <i>hypre</i>. IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc. Users are not required to specify the presence of libraries provided by PETSc when running IBAMR `configure`.
 
 ## General notes
 
