@@ -1,9 +1,5 @@
 # Frequently asked questions.
 
-**Are there any requirement on the grids used for problems with periodic boundary conditions?**
-
-The number of grid cells on the coarsest (level 0) grid must be a power of two in each coordinate direction. (This restriction is imposed by the *hypre* multigrid solvers.)
-
 **Is it possible to display fluid markers in VisIt?**
 
 IBAMR doesn't output markers in VisIt right now. We are working on adding support for markers, but the initial version of this will be simply a collection of moving points, and the points will need to be seeded at the beginning of a simulation.
@@ -12,7 +8,7 @@ A better solution would be to generate marker traces via some kind of post-proce
 
 An alternative would be to develop a stand-alone post-processor that uses the native SAMRAI data files to advect one or more "clouds" of marker particles. It is possible to write the results in a VisIt-readable format that will allow the visualization of marker traces.
 
-Please contact `griffith at cims dot nyu dot edu` if you are interested in pursuing this.
+Please contact `boyceg at gmail dot com` if you are interested in pursuing this.
 
 **What do the different input files do?**
 
@@ -35,17 +31,15 @@ A ".mass" file is used to specify any additional mass associated with the IB poi
 Take a look at https://ibamr.googlecode.com/svn/examples/moving_plates.
 This example is for the specific case of time-dependent target point locations. The linked code has a routine (`update_target_point_positions`) that loops over the local IB points (i.e., the IB points that are "local to the processor"). The pseudo-code is roughly:
 
-<code>
-for each local IB point
-{
-    check to see if the point has a target point spec
-    if yes: update the material properties w/that target spec
-} </code>
+    for each local IB point
+    {
+        check to see if the point has a target point spec
+        if yes: update the material properties w/that target spec
+    }
 
 The properties for the target points are stored in `IBTargetPointForceSpec` objects. Functionality has been added to the most recent IBAMR versions to simplify the code required to access these objects. In particular, for each Lagrangian (IB) point, you can do:
 
-<code language="C++">
-tbox::Pointer<T> spec = node_idx.getStashData<T>();</code>
+    Pointer<T> spec = node_idx.getStashData<T>();
 
 to get a pointer to any object of type `T` that is associated with the Lagrangian point.
 
@@ -53,8 +47,7 @@ to get a pointer to any object of type `T` that is associated with the Lagrangia
 
 If you use class `IBStandardInitializer` to initialize the Lagrangian structure and provide a ".spring" file, then the first point in each spring will have associated with it an object of type `IBSpringForceSpec`. You can access that object via:
 
-<code language="C++">
-tbox::Pointer<IBSpringForceSpec> spring_spec = node_idx.getStashData<IBSpringForceSpec>();</code>
+    Pointer<IBSpringForceSpec> spring_spec = node_idx.getStashData<IBSpringForceSpec>();
 
 **Note:** Each spring is associated with ONLY ONE of the two ends of the spring. By default, this is the "master" point index, which is simply the lower of the two indices. This means that it is possible for some IB points not to have any force spec objects, even though those points might be connected to another point by a spring (or a beam). If there are not any objects of a specified type `T` associated with a particular node, then the function `getStashData<T>()` will return a null pointer. You should always check to see if the returned pointer is non-null before trying to do anything with it.
 
@@ -128,32 +121,9 @@ We've done a number of symmetric test cases to try to catch any obvious symmetry
 
 The incompressible flow solvers are only stable up to a CFL number of 1. However, in general, the IB method imposes some additional timestep restrictions that are related to the explicit treatment of the Lagrangian forces. When the timestep size becomes too large, this generally results in a rapid onset of instability that culminates in a reduction of the timestep size in order to accommodate the prescribed CFL number.
 
-To "optimize" the timestep size, you can try to systematically double the timestep size in the input file, doing so until you get a CFL violation.
-
-One way you can check for a CFL violation is to put a test into the timestep loop in `main.C`:
-
-<code language="C++">
-double dt_new = time_integrator->advanceHierarchy(dt_now);
-if (dt_new < dt_now)
-{
-    TBOX_ERROR("timestep reduction encountered; aborting!\n");
-}</code>
-
-Note that the IB solver will automatically reduce the value of `dt_new` to try to prevent CFL violations, so if the timestep size is reduced, this is indicative of a CFL violation.
-
-Another way to check to see whether the timestep size is changing is to run grep on the log file, e.g,:
-
-<code language="sh">
-grep "dt = " IB3d.log</code>
-
-Each time that the solvers are re-initialized, they report the current timestep size. When the scheme goes unstable, you will usually see the timestep size decrease dramatically (sometimes dropping down to essentially zero). We like to do the following for cases where we are trying to "optimize" the timestep size:
-
-<code language="sh">
-tail -f IB3d.log | grep "dt = "</code>
-
-This will "follow" the log file but only print out the lines on which the timestep size dt is reported.
-
 Although these timestep restrictions result from the stiff springs and beams associated with the Lagrangian elasticity model rather than the CFL condition of the advection scheme, the easiest way to diagnose the onset of an instability is by monitoring for "CFL violations", which will typically occur soon after the IB method goes unstable.
+
+To "optimize" the timestep size, you can try to systematically double the timestep size in the input file, doing so until you get a CFL violation. By default, IBAMR solvers will terminate when a CFL violation occurs.
 
 **Why are there pressure initial conditions?**
 
