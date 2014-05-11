@@ -28,7 +28,7 @@ Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Inst
 
 Next, if you do not have PETSc build *hypre*, download and install [hypre](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR is currently used and tested with *hypre* 2.9.0b, although earlier versions are likely to work.
 
-Finally, download [SAMRAI](https://computation.llnl.gov/casc/SAMRAI).  IBAMR uses SAMRAI 2.4.4.  Before building SAMRAI, it is necessary to patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz).  To unpack and patch SAMRAI, do:
+Finally, download [SAMRAI](https://computation-rnd.llnl.gov/SAMRAI).  IBAMR uses SAMRAI 2.4.4.  Before building SAMRAI, it is necessary to patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz).  To unpack and patch SAMRAI, do:
 
     tar xvfz /path/to/SAMRAI-v2.4.4.tar.gz
     tar xvfz /path/to/SAMRAI-docs-v2.4.4.tar.gz

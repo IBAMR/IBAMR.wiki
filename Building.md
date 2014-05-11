@@ -8,6 +8,8 @@ These instructions describe building and installing IBAMR and its required third
 
 **NOTE:** IBAMR `configure` detects the presence of required third-party libraries provided by PETSc.  Currently, these include HDF5 and *hypre*.  IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc.  When running IBAMR `configure`, users are not required to specify configuration flags for libraries provided by PETSc.
 
+***
+
 ## General notes
 
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
@@ -16,6 +18,8 @@ These instructions describe building and installing IBAMR and its required third
 - SAMRAI **must** be patched to work properly with IBAMR.  See instructions below.
 - SAMRAI **must** be configured with the flag `--enable-implicit-template-instantiation`.
 - Debugging builds should be used when developing new models or code. Use optimized builds of PETSc, SAMRAI, and IBAMR only for production runs (i.e., after all model or method development work has been completed).
+
+***
 
 ## Third-party libraries
 
@@ -155,7 +159,7 @@ Finally, configure and compile an optimized build of PETSc:
 
 to your `~/.profile` file.
 
-### [SAMRAI](https://computation.llnl.gov/casc/SAMRAI)
+### [SAMRAI](https://computation-rnd.llnl.gov/SAMRAI)
 
 IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the use of SAMRAI 2.4.4.
 
@@ -234,6 +238,8 @@ Finally, configure and compile an optimized build of SAMRAI:
     make
     make install
 
+***
+
 ## IBAMR
 
 First, download the IBAMR code:
@@ -241,7 +247,7 @@ First, download the IBAMR code:
     cd $HOME/sfw
     mkdir ibamr
     cd ibamr
-    git clone https://github.com/IBAMR/IBAMR.git IBAMR
+    git clone https://github.com/IBAMR/IBAMR.git
 
 Next, configure and compile a debugging build of IBAMR:
 
