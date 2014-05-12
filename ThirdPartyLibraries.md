@@ -30,7 +30,7 @@ The build process for HDF5 and Silo follows the `configure`, `make`, `make insta
 
 Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Instructions on building PETSc are available from: http://www.mcs.anl.gov/petsc/petsc-as/documentation/installation.html.  PETSc's build system can also automatically install MPI, BLAS/LAPACK, and *hypre*.  If you have PETSc build *hypre*, PETSc will install *hypre* in the directory `$PETSC_DIR/$PETSC_ARCH`.  IBAMR is currently used and tested with PETSc 3.3.X and 3.4.X.
 
-Next, if you do not have PETSc build *hypre*, download and install [*hypre*](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR generally supports the latest versions *hypre* 2.9.0b, although earlier versions are likely to work.
+Next, if you do not have PETSc build *hypre*, download and install [*hypre*](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR generally supports the latest versions *hypre* (currently version 2.9.0b), although earlier versions are likely to work.
 
 Finally, download [SAMRAI](https://computation-rnd.llnl.gov/SAMRAI).  IBAMR uses SAMRAI 2.4.4.  Before building SAMRAI, it is necessary to patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz).  To unpack and patch SAMRAI, do:
 
