@@ -3,8 +3,8 @@
 These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system.  Minimal modifications should be required for similar operating systems.
 
 **Assumptions:**
-- All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.
-- `bash` is being used as your shell.  Minor changes will be required for other shells such as `csh` or `tcsh`.  Specifically, replace commands of the form `export NAME=value` with `setenv NAME value`.
+- All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.  Minor modifications are required to install the libraries in different locations.
+- You are using `bash` for your shell.  Minor changes will be required for other shells such as `csh` or `tcsh` (e.g., replacing commands of the form `export NAME=value` with `setenv NAME value`).
 
 **NOTE:** IBAMR `configure` detects the presence of required third-party libraries provided by PETSc.  Currently, these include HDF5 and *hypre*.  IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc.  When running IBAMR `configure`, users are not required to specify configuration flags for libraries provided by PETSc.
 
@@ -12,6 +12,8 @@ These instructions describe building and installing IBAMR and its required third
 
 ## General notes
 
+- Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
+- It is also possible to use system MPI installations when available.
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
 - Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
 - Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
@@ -100,7 +102,7 @@ to your `~/.profile` file.
 
 ### [PETSc](http://www.mcs.anl.gov/petsc/petsc-as)
 
-IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels).
+IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.4).
 
 First, unpack PETSc:
 
@@ -172,7 +174,7 @@ First, unpack SAMRAI:
     cd 2.4.4
     tar xvfz SAMRAI-v2.4.4.tar.gz
 
-Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz):
+Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
 
     cd SAMRAI
     ./source/scripts/includes --link
@@ -256,7 +258,7 @@ Next, configure and compile a debugging build of IBAMR:
     cd ibamr-objs-dbg
     export PETSC_ARCH=linux-dbg
     export PETSC_DIR=$HOME/sfw/petsc/3.4.4
-    ../IBAMR/configure --config-cache \
+    ../IBAMR/configure \
       CFLAGS="-g -O1 -Wall" \
       CXXFLAGS="-g -O1 -Wall" \
       FCFLAGS="-g -O1 -Wall" \
@@ -283,7 +285,7 @@ Next, configure and compile an optimized build of IBAMR:
     cd ibamr-objs-opt
     export PETSC_ARCH=linux-opt
     export PETSC_DIR=$HOME/sfw/petsc/3.4.4
-    ../IBAMR/configure --config-cache \
+    ../IBAMR/configure \
       CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
       CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
       FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
