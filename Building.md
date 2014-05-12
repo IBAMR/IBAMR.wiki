@@ -174,7 +174,7 @@ First, unpack SAMRAI:
     cd 2.4.4
     tar xvfz SAMRAI-v2.4.4.tar.gz
 
-Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-121212.gz):
+Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
 
     cd SAMRAI
     ./source/scripts/includes --link
