@@ -3,8 +3,8 @@
 These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system.  Minimal modifications should be required for similar operating systems.
 
 **Assumptions:**
-- All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.
-- `bash` is being used as your shell.  Minor changes will be required for other shells such as `csh` or `tcsh`.  Specifically, replace commands of the form `export NAME=value` with `setenv NAME value`.
+- All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.  Minor modifications are required to install the libraries in different locations.
+- You are using `bash` for your shell.  Minor changes will be required for other shells such as `csh` or `tcsh` (e.g., replacing commands of the form `export NAME=value` with `setenv NAME value`).
 
 **NOTE:** IBAMR `configure` detects the presence of required third-party libraries provided by PETSc.  Currently, these include HDF5 and *hypre*.  IBAMR `configure` also attempts to use the BLAS and LAPACK libraries used by PETSc.  When running IBAMR `configure`, users are not required to specify configuration flags for libraries provided by PETSc.
 
