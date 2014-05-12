@@ -12,6 +12,8 @@ These instructions describe building and installing IBAMR and its required third
 
 ## General notes
 
+- Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
+- It is also possible to use system MPI installations when available.
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
 - Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
 - Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
