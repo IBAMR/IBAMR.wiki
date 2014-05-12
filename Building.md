@@ -100,7 +100,7 @@ to your `~/.profile` file.
 
 ### [PETSc](http://www.mcs.anl.gov/petsc/petsc-as)
 
-IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels).
+IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.4).
 
 First, unpack PETSc:
 
