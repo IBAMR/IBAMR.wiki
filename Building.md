@@ -256,7 +256,7 @@ Next, configure and compile a debugging build of IBAMR:
     cd ibamr-objs-dbg
     export PETSC_ARCH=linux-dbg
     export PETSC_DIR=$HOME/sfw/petsc/3.4.4
-    ../IBAMR/configure --config-cache \
+    ../IBAMR/configure \
       CFLAGS="-g -O1 -Wall" \
       CXXFLAGS="-g -O1 -Wall" \
       FCFLAGS="-g -O1 -Wall" \
@@ -283,7 +283,7 @@ Next, configure and compile an optimized build of IBAMR:
     cd ibamr-objs-opt
     export PETSC_ARCH=linux-opt
     export PETSC_DIR=$HOME/sfw/petsc/3.4.4
-    ../IBAMR/configure --config-cache \
+    ../IBAMR/configure \
       CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
       CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
       FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
