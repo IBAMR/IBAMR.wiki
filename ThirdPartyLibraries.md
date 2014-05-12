@@ -28,7 +28,7 @@ First, download and install the serial libraries:
 
 The build process for HDF5 and Silo follows the `configure`, `make`, `make install` paradigm.  Boost does not need to be installed and can simply be unpacked in place.  IBAMR generally supports the latest versions of HDF5, Silo, and Boost, although earlier versions are likely to work.
 
-Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Instructions on building PETSc are available from: http://www.mcs.anl.gov/petsc/petsc-as/documentation/installation.html.  PETSc's build system can also automatically install MPI, BLAS/LAPACK, and *hypre*.  If you have PETSc build *hypre*, PETSc will install *hypre* in the directory `PETSC_DIR/PETSC_ARCH`.  IBAMR is currently used and tested with PETSc 3.3.X and 3.4.X.
+Next, download and install [PETSc](http://www.mcs.anl.gov/petsc/petsc-as).  Instructions on building PETSc are available from: http://www.mcs.anl.gov/petsc/petsc-as/documentation/installation.html.  PETSc's build system can also automatically install MPI, BLAS/LAPACK, and *hypre*.  If you have PETSc build *hypre*, PETSc will install *hypre* in the directory `$PETSC_DIR/$PETSC_ARCH`.  IBAMR is currently used and tested with PETSc 3.3.X and 3.4.X.
 
 Next, if you do not have PETSc build *hypre*, download and install [*hypre*](https://computation.llnl.gov/casc/hypre/software.html).  IBAMR generally supports the latest versions *hypre* 2.9.0b, although earlier versions are likely to work.
 
