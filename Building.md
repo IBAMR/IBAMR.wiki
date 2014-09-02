@@ -51,7 +51,7 @@ We recommend using the latest available version of HDF5 (currently 1.8.12), but 
     make check
     make install
 
-### [Silo](https://wci.llnl.gov/codes/silo)
+### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
 
 We recommend using the latest available version of Silo (currently 4.9.1), but earlier versions of Silo are also likely to work with IBAMR.
 
