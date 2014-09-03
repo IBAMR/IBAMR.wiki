@@ -102,7 +102,7 @@ IBAMR requires that MPI be available but does not require the use of a specific 
 
 to your `~/.profile` file.
 
-### [PETSc](http://www.mcs.anl.gov/petsc/petsc-as)
+### [PETSc](http://www.mcs.anl.gov/petsc)
 
 IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.4).
 
@@ -124,16 +124,13 @@ Next, configure and compile a debugging build of PETSc:
       --CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
       --FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
       --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.1/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.1/lib" \
-      --with-default-arch=0 \
       --PETSC_ARCH=$PETSC_ARCH \
-      --with-debugging=1 \
-      --with-c++-support \
-      --with-hypre=1 \
-      --download-hypre=1
+      --with-shared-libraries \
+      --download-hypre
     make
     make test
 
-Finally, configure and compile an optimized build of PETSc:
+Note that the `LDFLAGS` option is only neessary with OpenMPI, not MPICH or other MPI flavors. Finally, configure and compile an optimized build of PETSc:
 
     export PETSC_DIR=$PWD
     export PETSC_ARCH=linux-opt
@@ -141,17 +138,12 @@ Finally, configure and compile an optimized build of PETSc:
       --CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
       --CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
       --FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
-      --COPTFLAGS="-O3" \
-      --CXXOPTFLAGS="-O3" \
-      --FOPTFLAGS="-O3" \
       --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.1/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.1/lib" \
-      --with-default-arch=0 \
       --PETSC_ARCH=$PETSC_ARCH \
+      --with-shared-libraries \
       --with-debugging=0 \
-      --with-c++-support \
-      --with-hypre=1 \
-      --download-hypre=1 \
-      --with-x=0
+      --with-x=0 \
+      --download-hypre
     make
     make test
 
