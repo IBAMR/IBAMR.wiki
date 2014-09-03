@@ -67,6 +67,8 @@ We recommend using the latest available version of Silo (currently 4.9.1), but e
     make
     make install
 
+If you do not have the GNU readline library installed, you may need `--without-readline`.
+
 ### [muParser](http://muparser.beltoforion.de)
 
 **NOTE:** A patched version of muParser 2.2.3 is bundled with IBAMR and installed automatically by IBAMR `configure`. It is also possible to use an external installation of muParser with IBAMR.
