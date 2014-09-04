@@ -35,7 +35,7 @@ These instructions describe building and installing IBAMR and its required third
 
 ### [HDF5](http://www.hdfgroup.org/HDF5)
 
-We recommend using the latest available version of HDF5 (currently 1.8.12), but any version of HDF5 1.6 or 1.8 is likely to work with IBAMR.
+We recommend using the latest available version of HDF5 (currently 1.8.13), but any version of HDF5 1.6 or 1.8 is likely to work with IBAMR.
 
     tar xvfz hdf5-1.8.12.tar.gz
     cd hdf5-1.8.12
@@ -53,7 +53,7 @@ We recommend using the latest available version of HDF5 (currently 1.8.12), but 
 
 ### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
 
-We recommend using the latest available version of Silo (currently 4.9.1), but earlier versions of Silo are also likely to work with IBAMR.
+We recommend using the latest available version of Silo (currently 4.10), but earlier versions of Silo are also likely to work with IBAMR.
 
     tar xvfz silo-4.9.1.tar.gz
     cd silo-4.9.1
