@@ -37,8 +37,8 @@ These instructions describe building and installing IBAMR and its required third
 
 We recommend using the latest available version of HDF5 (currently 1.8.13), but any version of HDF5 1.6 or 1.8 is likely to work with IBAMR.
 
-    tar xvfz hdf5-1.8.12.tar.gz
-    cd hdf5-1.8.12
+    tar xvfz hdf5-1.8.13.tar.gz
+    cd hdf5-1.8.13
     ./configure \
       CC=gcc \
       CXX=g++ \
@@ -46,7 +46,7 @@ We recommend using the latest available version of HDF5 (currently 1.8.13), but 
       F77=gfortran \
       --enable-production \
       --disable-debug \
-      --prefix=$HOME/sfw/linux/hdf5/1.8.12
+      --prefix=$HOME/sfw/linux/hdf5/1.8.13
     make
     make check
     make install
@@ -55,14 +55,14 @@ We recommend using the latest available version of HDF5 (currently 1.8.13), but 
 
 We recommend using the latest available version of Silo (currently 4.10), but earlier versions of Silo are also likely to work with IBAMR.
 
-    tar xvfz silo-4.9.1.tar.gz
-    cd silo-4.9.1
+    tar xvfz silo-4.10.tar.gz
+    cd silo-4.10
     ./configure \
       CC=gcc \
       CXX=g++ \
       FC=gfortran \
       F77=gfortran \
-      --prefix=$HOME/sfw/linux/silo/4.9.1 \
+      --prefix=$HOME/sfw/linux/silo/4.10 \
       --disable-silex
     make
     make install
@@ -77,14 +77,14 @@ If you do not have the GNU readline library installed, you may need `--without-r
 
 IBAMR requires that MPI be available but does not require the use of a specific MPI library. We recommend using the most recent stable version of OpenMPI.
 
-    tar xvfj openmpi-1.8.1.tar.bz2
-    cd openmpi-1.8.1
+    tar xvfj openmpi-1.8.2.tar.bz2
+    cd openmpi-1.8.2
     ./configure \
       CC=gcc \
       CXX=g++ \
       FC=gfortran \
       F77=gfortran \
-      --prefix=$HOME/sfw/linux/openmpi/1.8.1 \
+      --prefix=$HOME/sfw/linux/openmpi/1.8.2 \
       --disable-mpi-cxx-seek \
       --disable-heterogeneous \
       --enable-orterun-prefix-by-default
@@ -97,8 +97,8 @@ IBAMR requires that MPI be available but does not require the use of a specific 
 **NOTE:** You may wish to add the lines:
 
     # OpenMPI settings
-    export PATH=$HOME/sfw/linux/openmpi/1.8.1/bin:$PATH
-    export MANPATH=$HOME/sfw/linux/openmpi/1.8.1/share/man:$MANPATH</code>
+    export PATH=$HOME/sfw/linux/openmpi/1.8.2/bin:$PATH
+    export MANPATH=$HOME/sfw/linux/openmpi/1.8.2/share/man:$MANPATH</code>
 
 to your `~/.profile` file.
 
@@ -120,10 +120,10 @@ Next, configure and compile a debugging build of PETSc:
     export PETSC_DIR=$PWD
     export PETSC_ARCH=linux-dbg
     ./config/configure.py \
-      --CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      --CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
-      --FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
-      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.1/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.1/lib" \
+      --CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      --CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
+      --FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
+      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.2/lib" \
       --PETSC_ARCH=$PETSC_ARCH \
       --with-shared-libraries \
       --download-hypre
@@ -135,10 +135,10 @@ Next, configure and compile a debugging build of PETSc:
     export PETSC_DIR=$PWD
     export PETSC_ARCH=linux-opt
     ./config/configure.py \
-      --CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      --CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
-      --FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
-      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.1/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.1/lib" \
+      --CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      --CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
+      --FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
+      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.2/lib" \
       --PETSC_ARCH=$PETSC_ARCH \
       --with-shared-libraries \
       --with-debugging=0 \
@@ -184,10 +184,10 @@ Next, configure and compile a debugging build of SAMRAI:
       --with-CC=gcc \
       --with-CXX=g++ \
       --with-F77=gfortran \
-      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
+      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
       --without-hypre \
-      --with-silo=$HOME/sfw/linux/silo/4.9.1 \
+      --with-silo=$HOME/sfw/linux/silo/4.10 \
       --without-blaslapack \
       --without-cubes \
       --without-eleven \
@@ -214,10 +214,10 @@ Finally, configure and compile an optimized build of SAMRAI:
       --with-CC=gcc \
       --with-CXX=g++ \
       --with-F77=gfortran \
-      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
+      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
       --without-hypre \
-      --with-silo=$HOME/sfw/linux/silo/4.9.1 \
+      --with-silo=$HOME/sfw/linux/silo/4.10 \
       --without-blaslapack \
       --without-cubes \
       --without-eleven \
@@ -256,9 +256,9 @@ Next, configure and compile a debugging build of IBAMR:
       CFLAGS="-g -O1 -Wall" \
       CXXFLAGS="-g -O1 -Wall" \
       FCFLAGS="-g -O1 -Wall" \
-      CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
-      FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
+      CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
+      FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
       --with-samrai=$HOME/sfw/samrai/2.4.4/linux-dbg \
       --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
@@ -280,9 +280,9 @@ Next, configure and compile an optimized build of IBAMR:
     export PETSC_ARCH=linux-opt
     export PETSC_DIR=$HOME/sfw/petsc/3.4.5
     ../IBAMR/configure \
-      CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
-      CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
-      FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
+      CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
+      CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
+      FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
       CFLAGS="-O3 -Wall" \
       CXXFLAGS="-O3 -Wall" \
       FCFLAGS="-O3 -Wall" \
