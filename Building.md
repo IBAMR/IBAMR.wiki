@@ -104,16 +104,16 @@ to your `~/.profile` file.
 
 ### [PETSc](http://www.mcs.anl.gov/petsc)
 
-IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.4).
+IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.5).
 
 First, unpack PETSc:
 
     cd $HOME/sfw
     mkdir petsc
     cd petsc
-    tar xvfz petsc-3.4.4.tar.gz
-    mv petsc-3.4.4 3.4.4
-    cd 3.4.4
+    tar xvfz petsc-3.4.5.tar.gz
+    mv petsc-3.4.5 3.4.5
+    cd 3.4.5
 
 Next, configure and compile a debugging build of PETSc:
 
@@ -130,7 +130,7 @@ Next, configure and compile a debugging build of PETSc:
     make
     make test
 
-Note that the `LDFLAGS` option is only neessary with OpenMPI, not MPICH or other MPI flavors. Finally, configure and compile an optimized build of PETSc:
+(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.) Finally, configure and compile an optimized build of PETSc:
 
     export PETSC_DIR=$PWD
     export PETSC_ARCH=linux-opt
@@ -150,7 +150,7 @@ Note that the `LDFLAGS` option is only neessary with OpenMPI, not MPICH or other
 **NOTE:** You may wish to add the lines:
 
     # PETSc settings
-    export PETSC_DIR=$HOME/sfw/petsc/3.8.1
+    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
     export PETSC_ARCH=linux-opt
 
 to your `~/.profile` file.
@@ -251,7 +251,7 @@ Next, configure and compile a debugging build of IBAMR:
     mkdir ibamr-objs-dbg
     cd ibamr-objs-dbg
     export PETSC_ARCH=linux-dbg
-    export PETSC_DIR=$HOME/sfw/petsc/3.4.4
+    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
     ../IBAMR/configure \
       CFLAGS="-g -O1 -Wall" \
       CXXFLAGS="-g -O1 -Wall" \
@@ -261,8 +261,8 @@ Next, configure and compile a debugging build of IBAMR:
       FC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpif90 \
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
       --with-samrai=$HOME/sfw/samrai/2.4.4/linux-dbg \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
-      --with-silo=$HOME/sfw/linux/silo/4.9.1
+      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
+      --with-silo=$HOME/sfw/linux/silo/4.10
     make
     make check
 
@@ -278,7 +278,7 @@ Next, configure and compile an optimized build of IBAMR:
     mkdir ibamr-objs-opt
     cd ibamr-objs-opt
     export PETSC_ARCH=linux-opt
-    export PETSC_DIR=$HOME/sfw/petsc/3.4.4
+    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
     ../IBAMR/configure \
       CC=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicc \
       CXX=$HOME/sfw/linux/openmpi/1.8.1/bin/mpicxx \
@@ -288,8 +288,8 @@ Next, configure and compile an optimized build of IBAMR:
       FCFLAGS="-O3 -Wall" \
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
       --with-samrai=$HOME/sfw/samrai/2.4.4/linux-opt \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.12 \
-      --with-silo=$HOME/sfw/linux/silo/4.9.1
+      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
+      --with-silo=$HOME/sfw/linux/silo/4.10
     make
     make check
 
