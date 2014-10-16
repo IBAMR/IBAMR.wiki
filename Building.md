@@ -206,6 +206,9 @@ Next, configure and compile a debugging build of SAMRAI:
 
 Finally, configure and compile an optimized build of SAMRAI:
 
+    cd $HOME/sfw/samrai/2.4.4
+    mkdir objs-opt
+    cd objs-opt
     ../SAMRAI/configure \
       CFLAGS="-O3" \
       CXXFLAGS="-O3" \
