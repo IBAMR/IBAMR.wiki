@@ -13,12 +13,12 @@ These instructions describe building and installing IBAMR and its required third
 ## General notes
 
 - Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
-- IBAMR requires that MPI be available but does not require the use of a specific MPI library. (i.e. you may use your system MPI)
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
-- [GNU M4](http://www.gnu.org/software/m4/m4.html) is required. (Often available via package managers)
-- [GNU Readline Library](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) is required. (Often available via package managers)
+- IBAMR requires that MPI be available but does not require the use of a specific MPI library. (i.e. you may use your system MPI)
 - Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
 - Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
+- [GNU M4](http://www.gnu.org/software/m4/m4.html) is required. (Often available via package managers)
+- [GNU Readline Library](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) is required. (Often available via package managers)
 - SAMRAI **must** be patched to work properly with IBAMR.  See instructions below.
 - SAMRAI **must** be configured with the flag `--enable-implicit-template-instantiation`.
 - Debugging builds should be used when developing new models or code. Use optimized builds of PETSc, SAMRAI, and IBAMR only for production runs (i.e., after all model or method development work has been completed).
@@ -36,8 +36,9 @@ mkdir linux
 ```
 
 ### [Boost](http://www.boost.org)
+Currently, IBAMR requires Boost version greater than or equal to 1.46.1
 
-**NOTE:** A minimal subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
+**NOTE:** A subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
 ```
 cd $HOME/sfw/linux
 mkdir boost
@@ -47,12 +48,15 @@ mv boost_1_60_0 1.6.0
 export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 ```
 ### [Eigen](http://eigen.tuxfamily.org)
+Currently, IBAMR requires Eigen version greater than or equal to 3.2.1
 
-**NOTE:** Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Eigen with IBAMR.
+**NOTE:** Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR `configure`. 
+It is also possible to use an external installation of Eigen with IBAMR.
+If you will be using libMesh, you must use an external Eigen.
 
 ### [HDF5](http://www.hdfgroup.org/HDF5)
 
-We recommend using the latest available version of HDF5 (currently 1.8.16), but any version of HDF5 1.8 is likely to work with IBAMR.
+We recommend using the latest available version of HDF5 (currently 1.8.16), but any version of HDF5 >= 1.8.7 is likely to work with IBAMR.
 
 ```
 cd $HOME/sfw/linux
@@ -73,8 +77,8 @@ make install
 ```
 
 
-### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
-
+### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo) 
+(optional)
 We recommend using the latest available version of Silo (currently 4.10), but earlier versions of Silo are also likely to work with IBAMR.
 
 **NOTE:** Silo 4.10 requires zlib. It is available on Ubuntu systems through apt under the name ` zlib1g-dev `. If you build it from source from http://zlib.net/, specify its location with:  
@@ -138,9 +142,14 @@ export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
 
 to your `~/.bashrc` file.
 
+###[Hypre](http://acts.nersc.gov/hypre/)
+
+IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install hypre.
+
 ### [PETSc](http://www.mcs.anl.gov/petsc)
 
-IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.6.3.
+IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.6.3, but any version 3.6.X should work.
+These configure options direct PETSc to download and install [hypre](http://acts.nersc.gov/hypre/).
 
 First, unpack PETSc:
 
@@ -205,7 +214,7 @@ make test
 *NOTE:* You may wish to add the lines:
 
 ```
-export PETSC_DIR=$HOME/sfw/petsc/3.3.6
+export PETSC_DIR=$HOME/sfw/petsc/3.6.3
 export PETSC_ARCH=linux-opt</code>
 ```
 
@@ -307,7 +316,10 @@ make
 make install
 ```
 
-###[LIBMESH](http://libmesh.github.io/)
+###[libMesh](http://libmesh.github.io/)
+(optional)
+
+IBAMR currently uses libMesh version 0.9.5
 
 ```
 cd $HOME/sfw/linux
@@ -411,7 +423,6 @@ setenv PETSC_DIR $HOME/sfw/petsc/3.6.3
   --with-hypre=$PETSC_DIR/$PETSC_ARCH \
   --with-samrai=$HOME/sfw/samrai/2.4.4/linux-g++-debug \
   --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
-  --with-blitz=$HOME/sfw/linux/blitz/0.10 \
   --with-silo=$HOME/sfw/linux/silo/4.10 \
   --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-libmesh \
@@ -454,7 +465,6 @@ export PETSC_DIR=$HOME/sfw/petsc/3.6.3
   --with-hypre=$PETSC_DIR/$PETSC_ARCH \
   --with-samrai=$HOME/sfw/samrai/2.4.4/linux-g++-opt \
   --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
-  --with-blitz=$HOME/sfw/linux/blitz-0.10 \
   --with-silo=$HOME/sfw/linux/silo/4.10 \
   --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-libmesh \
