@@ -13,8 +13,10 @@ These instructions describe building and installing IBAMR and its required third
 ## General notes
 
 - Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
-- It is also possible to use system MPI installations when available.
+- IBAMR requires that MPI be available but does not require the use of a specific MPI library. (i.e. you may use your system MPI)
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
+- [GNU M4](http://www.gnu.org/software/m4/m4.html) is required. (Often available via package managers)
+- [GNU Readline Library](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) is required. (Often available via package managers)
 - Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
 - Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
 - SAMRAI **must** be patched to work properly with IBAMR.  See instructions below.
@@ -25,47 +27,76 @@ These instructions describe building and installing IBAMR and its required third
 
 ## Third-party libraries
 
+###Setup
+```
+cd $HOME
+mkdir sfw
+cd sfw
+mkdir linux
+```
+
 ### [Boost](http://www.boost.org)
 
-**NOTE:** A minimal subset of Boost 1.53 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
-
+**NOTE:** A minimal subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
+```
+cd $HOME/sfw/linux
+mkdir boost
+cd boost
+tar xvfz path/to/boost_1_60_0.tar.gz
+mv boost_1_60_0 1.6.0
+export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
+```
 ### [Eigen](http://eigen.tuxfamily.org)
 
 **NOTE:** Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Eigen with IBAMR.
 
 ### [HDF5](http://www.hdfgroup.org/HDF5)
 
-We recommend using the latest available version of HDF5 (currently 1.8.13), but any version of HDF5 1.6 or 1.8 is likely to work with IBAMR.
+We recommend using the latest available version of HDF5 (currently 1.8.16), but any version of HDF5 1.8 is likely to work with IBAMR.
 
-    tar xvfz hdf5-1.8.13.tar.gz
-    cd hdf5-1.8.13
-    ./configure \
-      CC=gcc \
-      CXX=g++ \
-      FC=gfortran \
-      F77=gfortran \
-      --enable-production \
-      --disable-debug \
-      --prefix=$HOME/sfw/linux/hdf5/1.8.13
-    make
-    make check
-    make install
+```
+cd $HOME/sfw/linux
+
+tar xvjf path/to/hdf5-1.8.16.gz.bz2
+cd hdf5-1.8.16
+./configure \
+  CC=gcc \
+  CXX=g++ \
+  FC=gfortran \
+  F77=gfortran \
+  --enable-production \
+  --disable-debug \
+  --prefix=$HOME/sfw/linux/hdf5/1.8.16
+make
+make check
+make install
+```
+
 
 ### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
 
 We recommend using the latest available version of Silo (currently 4.10), but earlier versions of Silo are also likely to work with IBAMR.
 
-    tar xvfz silo-4.10.tar.gz
-    cd silo-4.10
-    ./configure \
-      CC=gcc \
-      CXX=g++ \
-      FC=gfortran \
-      F77=gfortran \
-      --prefix=$HOME/sfw/linux/silo/4.10 \
-      --disable-silex
-    make
-    make install
+**NOTE:** Silo 4.10 requires zlib. It is available on Ubuntu systems through apt under the name ` zlib1g-dev `. If you build it from source from http://zlib.net/, specify its location with:  
+
+`--with-zlib="path/to/zlib/1.2.8/include,path/to/zlib/1.2.8/lib"` .
+
+Notice that you have to specify its include and lib directories.
+
+```
+cd $HOME/sfw/linux
+tar xvfz path/to/silo-4.10.tar.gz
+cd silo-4.10
+./configure \
+  CC=gcc \
+  CXX=g++ \
+  FC=gfortran \
+  F77=gfortran \
+  --prefix=$HOME/sfw/linux/silo/4.10 \
+  --disable-silex
+make
+make install
+```
 
 If you do not have the GNU readline library installed, you may need `--without-readline`.
 
@@ -75,232 +106,371 @@ If you do not have the GNU readline library installed, you may need `--without-r
 
 ### [OpenMPI](http://www.open-mpi.org)
 
-IBAMR requires that MPI be available but does not require the use of a specific MPI library. We recommend using the most recent stable version of OpenMPI.
+IBAMR requires that MPI be available but does not require the use of a specific MPI library. We recommend using the most recent stable version of OpenMPI. If you perfer to use your system MPI, skip this step and wherever you see the path to the OpenMPI compilers specified, replace it with the path to your system's MPI compilers.
 
-    tar xvfj openmpi-1.8.2.tar.bz2
-    cd openmpi-1.8.2
-    ./configure \
-      CC=gcc \
-      CXX=g++ \
-      FC=gfortran \
-      F77=gfortran \
-      --prefix=$HOME/sfw/linux/openmpi/1.8.2 \
-      --disable-mpi-cxx-seek \
-      --disable-heterogeneous \
-      --enable-orterun-prefix-by-default
-    make
-    make check
-    make install
+```
+cd $HOME/sfw/linux
+tar xvfj path/to/openmpi-1.10.2.tar.bz2
 
-**NOTE:** It is also possible to have PETSc automatically download and install MPICH or OpenMPI.  If you do so, the MPI compiler wrappers will be installed in `$PETSC_DIR/$PETSC_ARCH/bin`.
+cd openmpi-1.10.2
+./configure \
+  CC=gcc \
+  CXX=g++ \
+  FC=gfortran \
+  F77=gfortran \
+  --prefix=$HOME/sfw/linux/openmpi/1.10.2 \
+  --disable-mpi-cxx-seek \
+  --disable-heterogeneous \
+  --enable-orterun-prefix-by-default
+make
+make check
+make install
+```
+
+**NOTE:** It is also possible to have PETSc automatically download and install MPICH or OpenMPI.  If you do so, the MPI C/C++/Fortran compilers will be installed in `$PETSC_DIR/$PETSC_ARCH/bin`.
 
 **NOTE:** You may wish to add the lines:
 
-    # OpenMPI settings
-    export PATH=$HOME/sfw/linux/openmpi/1.8.2/bin:$PATH
-    export MANPATH=$HOME/sfw/linux/openmpi/1.8.2/share/man:$MANPATH</code>
+```
+export PATH=$HOME/sfw/linux/openmpi/1.10.2/bin:$PATH
+export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
+```
 
-to your `~/.profile` file.
+to your `~/.bashrc` file.
 
 ### [PETSc](http://www.mcs.anl.gov/petsc)
 
-IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.3 or 3.4 (any patch levels). We recommend using the latest version of PETSc that is compatible with IBAMR (presently version 3.4.5).
+IBAMR requires the use of specific versions of PETSc. At this time, IBAMR requires the use of PETSc 3.6.3.
 
 First, unpack PETSc:
 
-    cd $HOME/sfw
-    mkdir petsc
-    cd petsc
-    tar xvfz petsc-3.4.5.tar.gz
-    mv petsc-3.4.5 3.4.5
-    cd 3.4.5
-
+```
+cd $HOME/sfw
+mkdir petsc
+cd petsc
+wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.6.3.tar.gz
+tar xvfz petsc-3.6.3.tar.gz
+mv petsc-3.6.3 3.6.3
+cd 3.6.3
+```
 Next, configure and compile a debugging build of PETSc:
 
-    export PETSC_DIR=$PWD
-    export PETSC_ARCH=linux-dbg
-    ./config/configure.py \
-      --CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      --CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
-      --FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
-      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.2/lib" \
-      --PETSC_ARCH=$PETSC_ARCH \
-      --with-shared-libraries \
-      --download-hypre
-    make
-    make test
+*(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.)*
 
-(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.) Finally, configure and compile an optimized build of PETSc:
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+export PETSC_DIR=$PWD
+export PETSC_ARCH=linux-debug
+./config/configure.py \
+  --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
+  --with-default-arch=0 \
+  --PETSC_ARCH=$PETSC_ARCH \
+  --with-debugging=1 \
+  --with-c++-support \
+  --with-hypre=1 \
+  --download-hypre=1
+make
+make test
+```
 
-    export PETSC_DIR=$PWD
-    export PETSC_ARCH=linux-opt
-    ./config/configure.py \
-      --CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      --CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
-      --FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
-      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.8.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.8.2/lib" \
-      --PETSC_ARCH=$PETSC_ARCH \
-      --with-shared-libraries \
-      --with-debugging=0 \
-      --with-x=0 \
-      --download-hypre
-    make
-    make test
+Finally, configure and compile an optimized build of PETSc:
+*(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.)*
 
-**NOTE:** You may wish to add the lines:
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+export PETSC_DIR=$PWD
+export PETSC_ARCH=linux-opt
+./config/configure.py \
+  --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  --COPTFLAGS="-O3" \
+  --CXXOPTFLAGS="-O3" \
+  --FOPTFLAGS="-O3" \
+  --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
+  --with-default-arch=0 \
+  --PETSC_ARCH=$PETSC_ARCH \
+  --with-debugging=0 \
+  --with-c++-support \
+  --with-hypre=1 \
+  --download-hypre=1 \
+  --with-x=0
+make
+make test
+```
 
-    # PETSc settings
-    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
-    export PETSC_ARCH=linux-opt
+*NOTE:* You may wish to add the lines:
 
-to your `~/.profile` file.
+```
+export PETSC_DIR=$HOME/sfw/petsc/3.3.6
+export PETSC_ARCH=linux-opt</code>
+```
+
+to your `~/.bashrc` file.
 
 ### [SAMRAI](https://computation-rnd.llnl.gov/SAMRAI)
 
 IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the use of SAMRAI 2.4.4.
 
+
 First, unpack SAMRAI:
 
-    cd $HOME/sfw
-    mkdir samrai
-    cd samrai
-    mkdir 2.4.4
-    cd 2.4.4
-    tar xvfz SAMRAI-v2.4.4.tar.gz
+```
+cd $HOME/sfw
+mkdir samrai
+cd samrai
+mkdir 2.4.4
+cd 2.4.4
+tar xvfz SAMRAI-v2.4.4.tar.gz
+mv SAMRAI SAMRAI-2.4.4
+```
 
-Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
+Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-100922.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-100922.gz):
 
-    cd SAMRAI
-    ./source/scripts/includes --link
-    gunzip -c /path/to/SAMRAI-v2.4.4-patch-121212.gz | patch -p2
+```
+cd SAMRAI-2.4.4
+./source/scripts/includes --link
+gunzip -c path/to/SAMRAI-v2.4.4-patch-100922.gz | patch -p2
+```
 
 Next, configure and compile a debugging build of SAMRAI:
 
-    cd $HOME/sfw/samrai/2.4.4
-    mkdir objs-dbg
-    cd objs-dbg
-    ../SAMRAI/configure \
-      --prefix=$HOME/sfw/samrai/2.4.4/linux-dbg \
-      --with-CC=gcc \
-      --with-CXX=g++ \
-      --with-F77=gfortran \
-      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
-      --without-hypre \
-      --with-silo=$HOME/sfw/linux/silo/4.10 \
-      --without-blaslapack \
-      --without-cubes \
-      --without-eleven \
-      --without-kinsol \
-      --without-petsc \
-      --without-sundials \
-      --without-x \
-      --with-doxygen \
-      --with-dot \
-      --enable-debug \
-      --disable-opt \
-      --enable-implicit-template-instantiation \
-      --disable-deprecated
-    make
-    make install
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+cd $HOME/sfw/samrai/2.4.4
+mkdir objs-debug
+cd objs-debug
+export PETSC_ARCH=linux-debug
+../SAMRAI-2.4.4/configure \
+  --prefix=$HOME/sfw/samrai/2.4.4/linux-g++-debug \
+  --with-CC=gcc \
+  --with-CXX=g++ \
+  --with-F77=gfortran \
+  --with-MPICC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
+  --without-hypre \
+  --with-silo=$HOME/sfw/linux/silo/4.10 \
+  --without-blaslapack \
+  --without-cubes \
+  --without-eleven \
+  --without-kinsol \
+  --without-petsc \
+  --without-sundials \
+  --without-x \
+  --with-doxygen \
+  --with-dot \
+  --enable-debug \
+  --disable-opt \
+  --enable-implicit-template-instantiation \
+  --disable-deprecated
+make
+make install
+```
 
 Finally, configure and compile an optimized build of SAMRAI:
 
-    cd $HOME/sfw/samrai/2.4.4
-    mkdir objs-opt
-    cd objs-opt
-    ../SAMRAI/configure \
-      CFLAGS="-O3" \
-      CXXFLAGS="-O3" \
-      FFLAGS="-O3" \
-      --prefix=$HOME/sfw/samrai/2.4.4/linux-opt \
-      --with-CC=gcc \
-      --with-CXX=g++ \
-      --with-F77=gfortran \
-      --with-MPICC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
-      --without-hypre \
-      --with-silo=$HOME/sfw/linux/silo/4.10 \
-      --without-blaslapack \
-      --without-cubes \
-      --without-eleven \
-      --without-kinsol \
-      --without-petsc \
-      --without-sundials \
-      --without-x \
-      --with-doxygen \
-      --with-dot \
-      --disable-debug \
-      --enable-opt \
-      --enable-implicit-template-instantiation \
-      --disable-deprecated
-    make
-    make install
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+cd $HOME/sfw/samrai/2.4.4
+mkdir objs-opt
+cd objs-opt
+export PETSC_ARCH=linux-opt
+../SAMRAI-2.4.4/configure \
+  CFLAGS="-O3" \
+  CXXFLAGS="-O3" \
+  FFLAGS="-O3" \
+  --prefix=$HOME/sfw/samrai/2.4.4/linux-g++-opt \
+  --with-CC=gcc \
+  --with-CXX=g++ \
+  --with-F77=gfortran \
+  --with-MPICC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
+  --without-hypre \
+  --with-silo=$HOME/sfw/linux/silo/4.10 \
+  --without-blaslapack \
+  --without-cubes \
+  --without-eleven \
+  --without-kinsol \
+  --without-petsc \
+  --without-sundials \
+  --without-x \
+  --with-doxygen \
+  --with-dot \
+  --disable-debug \
+  --enable-opt \
+  --enable-implicit-template-instantiation \
+  --disable-deprecated
+make
+make install
+```
 
-***
+###[LIBMESH](http://libmesh.github.io/)
+
+```
+cd $HOME/sfw/linux
+cd libmesh 
+git clone git://github.com/libMesh/libmesh.git
+mv libmesh LIBMESH
+```
+
+*First, a debug build:*
+
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+mkdir objs-debug
+cd objs-debug
+../LIBMESH/configure \
+  --prefix=$HOME/sfw/linux/libmesh/0.9.5-debug \
+  --with-methods=dbg \
+  PETSC_DIR=$HOME/sfw/petsc/3.6.3 \
+  PETSC_ARCH=linux-debug \
+  CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  F77=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
+  --enable-triangle \
+  --disable-cxx11 \
+  --disable-openmp \
+  --disable-perflog \
+  --disable-strict-lgpl \
+  --disable-pthreads \
+  --disable-cppthreads
+
+make
+make install
+```
+
+**NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
+
+*Then, an optimized build.*
+
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+cd $HOME/sfw/linux/libmesh
+mkdir objs-opt
+cd objs-opt
+
+../LIBMESH/configure \
+  --prefix=$HOME/sfw/linux/libmesh/0.9.5-opt \
+  --with-methods=opt \
+  PETSC_DIR=$HOME/sfw/petsc/3.6.3 \
+  PETSC_ARCH=linux-opt \
+  CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  F77=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
+  --enable-triangle \
+  --disable-cxx11 \
+  --disable-openmp \
+  --disable-perflog \
+  --disable-strict-lgpl \
+  --disable-pthreads \
+  --disable-cppthreads
+  
+make
+make install
+
+```
+
+**NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 ## IBAMR
-
 First, download the IBAMR code:
 
-    cd $HOME/sfw
-    mkdir ibamr
-    cd ibamr
-    git clone https://github.com/IBAMR/IBAMR.git
+```
+cd $HOME/sfw
+mkdir ibamr
+cd ibamr
+git clone https://github.com/IBAMR/IBAMR.git
+```
 
 Next, configure and compile a debugging build of IBAMR:
+(may need to add -std=gnu++11 to CXXFLAGS)
 
-    cd $HOME/sfw/ibamr
-    mkdir ibamr-objs-dbg
-    cd ibamr-objs-dbg
-    export PETSC_ARCH=linux-dbg
-    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
-    ../IBAMR/configure \
-      CFLAGS="-g -O1 -Wall" \
-      CXXFLAGS="-g -O1 -Wall" \
-      FCFLAGS="-g -O1 -Wall" \
-      CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
-      FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
-      CPPFLAGS="-DOMPI_SKIP_MPICXX" \
-      --with-samrai=$HOME/sfw/samrai/2.4.4/linux-dbg \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
-      --with-silo=$HOME/sfw/linux/silo/4.10
-    make
-    make check
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+cd $HOME/sfw/ibamr
+mkdir ibamr-objs-dbg
+cd ibamr-objs-dbg
+setenv BOOST_ROOT $HOME/sfw/linux/boost/1.6.0
+setenv PETSC_ARCH linux-debug
+setenv PETSC_DIR $HOME/sfw/petsc/3.6.3
+../IBAMR/configure \
+  CFLAGS="-g -O1 -Wall" \
+  CXXFLAGS="-g -O1 -Wall" \
+  FCFLAGS="-g -O1 -Wall" \
+  CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  CPPFLAGS="-DOMPI_SKIP_MPICXX" \
+  --with-hypre=$PETSC_DIR/$PETSC_ARCH \
+  --with-samrai=$HOME/sfw/samrai/2.4.4/linux-g++-debug \
+  --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
+  --with-blitz=$HOME/sfw/linux/blitz/0.10 \
+  --with-silo=$HOME/sfw/linux/silo/4.10 \
+  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
+  --enable-libmesh \
+  --with-libmesh=$HOME/sfw/linux/libmesh/0.9.5-debug \
+  --with-libmesh-method=dbg
+
+make lib
+make examples
+```
 
 You may now compile and run the IBAMR examples, e.g.,
 
-    cd $HOME/sfw/ibamr/ibamr-objs-dbg/examples/IB/explicit/ex1
-    make examples
-    ./main2d input2d
+```
+cd $HOME/sfw/ibamr/ibamr-objs-debug/examples/IB/explicit/ex0
+make examples
+./main2d input2d
+```
 
 Next, configure and compile an optimized build of IBAMR:
 
-    cd $HOME/sfw/ibamr
-    mkdir ibamr-objs-opt
-    cd ibamr-objs-opt
-    export PETSC_ARCH=linux-opt
-    export PETSC_DIR=$HOME/sfw/petsc/3.4.5
-    ../IBAMR/configure \
-      CC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicc \
-      CXX=$HOME/sfw/linux/openmpi/1.8.2/bin/mpicxx \
-      FC=$HOME/sfw/linux/openmpi/1.8.2/bin/mpif90 \
-      CFLAGS="-O3 -Wall" \
-      CXXFLAGS="-O3 -Wall" \
-      FCFLAGS="-O3 -Wall" \
-      CPPFLAGS="-DOMPI_SKIP_MPICXX" \
-      --with-samrai=$HOME/sfw/samrai/2.4.4/linux-opt \
-      --with-hdf5=$HOME/sfw/linux/hdf5/1.8.13 \
-      --with-silo=$HOME/sfw/linux/silo/4.10
-    make
-    make check
+*(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
+```
+cd $HOME/sfw/ibamr
+mkdir ibamr-objs-opt
+cd ibamr-objs-opt
+export PETSC_ARCH=linux-opt
+export PETSC_DIR=$HOME/sfw/petsc/3.6.3
+../IBAMR/configure \
+  CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  F77=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+  MPICC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+  MPICXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+  CFLAGS="-O3 -Wall" \
+  CXXFLAGS="-O3 -Wall -std=gnu++11" \
+  FFLAGS="-O3 -Wall" \
+  FCFLAGS="-O3 -Wall" \
+  CPPFLAGS="-DOMPI_SKIP_MPICXX" \
+  --with-hypre=$PETSC_DIR/$PETSC_ARCH \
+  --with-samrai=$HOME/sfw/samrai/2.4.4/linux-g++-opt \
+  --with-hdf5=$HOME/sfw/linux/hdf5/1.8.16 \
+  --with-blitz=$HOME/sfw/linux/blitz-0.10 \
+  --with-silo=$HOME/sfw/linux/silo/4.10 \
+  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
+  --enable-libmesh \
+  --with-libmesh=$HOME/sfw/linux/libmesh/0.9.5-opt \
+  --with-libmesh-method=opt
+make
+make check
+```
 
 You may now compile and run the IBAMR examples with compiler optimizations enabled, e.g.,
 
-    cd $HOME/sfw/ibamr/ibamr-objs-opt/examples/IB/explicit/ex1
-    make examples
-    ./main2d input2d
+```
+cd $HOME/sfw/ibamr/ibamr-objs-opt/examples/IB/staggered_grid/explicit/ex0
+make examples
+./main2d input2d
+```
 
 ***
 
