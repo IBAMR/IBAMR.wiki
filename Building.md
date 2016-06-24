@@ -14,9 +14,9 @@ These instructions describe building and installing IBAMR and its required third
 
 - Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
-- IBAMR requires that MPI be available but does not require the use of a specific MPI library. (i.e. you may use your system MPI)
-- Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
+- IBAMR requires that MPI be available but does not require the use of a specific MPI library. **We recommend to use a system-provided MPI installation if available.**
 - Third-party libraries that require MPI (PETSc, *hypre*, `libMesh`, and SAMRAI), as well as IBAMR, **must** use the **same** MPI implementation.
+- Use the **same** C, C++, and Fortran compilers to build **all** of the required libraries.
 - [GNU M4](http://www.gnu.org/software/m4/m4.html) is required. (Often available via package managers)
 - [GNU Readline Library](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) is required. (Often available via package managers)
 - SAMRAI **must** be patched to work properly with IBAMR.  See instructions below.
@@ -110,7 +110,12 @@ If you do not have the GNU readline library installed, you may need `--without-r
 
 ### [OpenMPI](http://www.open-mpi.org)
 
-IBAMR requires that MPI be available but does not require the use of a specific MPI library. We recommend using the most recent stable version of OpenMPI. If you perfer to use your system MPI, skip this step and wherever you see the path to the OpenMPI compilers specified, replace it with the path to your system's MPI compilers.
+IBAMR requires that MPI be available but does not require the use of a specific MPI library. 
+**We recommend to use a system-provided MPI installation if available.**
+If you will be using your system MPI, skip this step and wherever you see the path to the OpenMPI compilers specified, replace it with the path to your system's MPI compilers.
+
+If you do not have a system MPI installation available, we recommend using the most recent version of OpenMPI.
+After downloading the tarball from the OpenMPI website, you may do the following to build it.
 
 ```
 cd $HOME/sfw/linux
