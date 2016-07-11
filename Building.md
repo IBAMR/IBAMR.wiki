@@ -36,7 +36,7 @@ mkdir linux
 ```
 
 ### [Boost](http://www.boost.org)
-Currently, IBAMR requires Boost version greater than or equal to 1.46.1
+Currently, IBAMR requires Boost version greater than or equal to 1.57
 
 **NOTE:** A subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
 ```
@@ -153,7 +153,7 @@ IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install h
 
 ### [PETSc](http://www.mcs.anl.gov/petsc)
 
-IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.6.3, but any version 3.6.X should work.
+IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.7.2.
 These configure options direct PETSc to download and install [hypre](http://acts.nersc.gov/hypre/).
 
 First, unpack PETSc:
@@ -162,10 +162,10 @@ First, unpack PETSc:
 cd $HOME/sfw
 mkdir petsc
 cd petsc
-wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.6.3.tar.gz
-tar xvfz petsc-3.6.3.tar.gz
-mv petsc-3.6.3 3.6.3
-cd 3.6.3
+wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.7.2.tar.gz
+tar xvfz petsc-3.7.2.tar.gz
+mv petsc-3.7.2 3.7.2
+cd 3.7.2
 ```
 Next, configure and compile a debugging build of PETSc:
 
@@ -219,8 +219,8 @@ make test
 *NOTE:* You may wish to add the lines:
 
 ```
-export PETSC_DIR=$HOME/sfw/petsc/3.6.3
-export PETSC_ARCH=linux-opt</code>
+export PETSC_DIR=$HOME/sfw/petsc/3.7.2
+export PETSC_ARCH=linux-opt
 ```
 
 to your `~/.bashrc` file.
@@ -257,7 +257,7 @@ Next, configure and compile a debugging build of SAMRAI:
 cd $HOME/sfw/samrai/2.4.4
 mkdir objs-debug
 cd objs-debug
-export PETSC_ARCH=linux-debug
+
 ../SAMRAI-2.4.4/configure \
   --prefix=$HOME/sfw/samrai/2.4.4/linux-g++-debug \
   --with-CC=gcc \
@@ -291,7 +291,7 @@ Finally, configure and compile an optimized build of SAMRAI:
 cd $HOME/sfw/samrai/2.4.4
 mkdir objs-opt
 cd objs-opt
-export PETSC_ARCH=linux-opt
+
 ../SAMRAI-2.4.4/configure \
   CFLAGS="-O3" \
   CXXFLAGS="-O3" \
@@ -324,12 +324,14 @@ make install
 ###[libMesh](http://libmesh.github.io/)
 (optional)
 
-IBAMR currently uses libMesh version 0.9.5
+IBAMR currently uses libMesh version 1.0.0
 
 ```
 cd $HOME/sfw/linux
-cd libmesh 
-git clone git://github.com/libMesh/libmesh.git
+cd libmesh
+mkdir 1.0.0
+cd 1.0.0 
+wget https://github.com/libMesh/libmesh/releases/download/v1.0.0/libmesh-1.0.0.tar.gz
 mv libmesh LIBMESH
 ```
 
@@ -337,12 +339,13 @@ mv libmesh LIBMESH
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 ```
+cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-debug
 cd objs-debug
 ../LIBMESH/configure \
-  --prefix=$HOME/sfw/linux/libmesh/0.9.5-debug \
+  --prefix=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-debug \
   --with-methods=dbg \
-  PETSC_DIR=$HOME/sfw/petsc/3.6.3 \
+  PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
   PETSC_ARCH=linux-debug \
   CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
   CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
@@ -355,7 +358,8 @@ cd objs-debug
   --disable-perflog \
   --disable-strict-lgpl \
   --disable-pthreads \
-  --disable-cppthreads
+  --disable-cppthreads \
+  --disable-unique-ptr
 
 make
 make install
@@ -367,14 +371,14 @@ make install
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 ```
-cd $HOME/sfw/linux/libmesh
+cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-opt
 cd objs-opt
 
 ../LIBMESH/configure \
-  --prefix=$HOME/sfw/linux/libmesh/0.9.5-opt \
+  --prefix=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-opt \
   --with-methods=opt \
-  PETSC_DIR=$HOME/sfw/petsc/3.6.3 \
+  PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
   PETSC_ARCH=linux-opt \
   CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
   CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
@@ -387,7 +391,8 @@ cd objs-opt
   --disable-perflog \
   --disable-strict-lgpl \
   --disable-pthreads \
-  --disable-cppthreads
+  --disable-cppthreads \
+  --disable-unique-ptr
   
 make
 make install
@@ -416,7 +421,7 @@ mkdir ibamr-objs-dbg
 cd ibamr-objs-dbg
 setenv BOOST_ROOT $HOME/sfw/linux/boost/1.6.0
 setenv PETSC_ARCH linux-debug
-setenv PETSC_DIR $HOME/sfw/petsc/3.6.3
+setenv PETSC_DIR $HOME/sfw/petsc/3.7.2
 ../IBAMR/configure \
   CFLAGS="-g -O1 -Wall" \
   CXXFLAGS="-g -O1 -Wall" \
@@ -431,7 +436,7 @@ setenv PETSC_DIR $HOME/sfw/petsc/3.6.3
   --with-silo=$HOME/sfw/linux/silo/4.10 \
   --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-libmesh \
-  --with-libmesh=$HOME/sfw/linux/libmesh/0.9.5-debug \
+  --with-libmesh=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-debug \
   --with-libmesh-method=dbg
 
 make lib
@@ -454,7 +459,7 @@ cd $HOME/sfw/ibamr
 mkdir ibamr-objs-opt
 cd ibamr-objs-opt
 export PETSC_ARCH=linux-opt
-export PETSC_DIR=$HOME/sfw/petsc/3.6.3
+export PETSC_DIR=$HOME/sfw/petsc/3.7.2
 ../IBAMR/configure \
   CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
   CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
@@ -473,7 +478,7 @@ export PETSC_DIR=$HOME/sfw/petsc/3.6.3
   --with-silo=$HOME/sfw/linux/silo/4.10 \
   --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-libmesh \
-  --with-libmesh=$HOME/sfw/linux/libmesh/0.9.5-opt \
+  --with-libmesh=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-opt \
   --with-libmesh-method=opt
 make
 make check
