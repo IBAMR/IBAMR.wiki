@@ -332,7 +332,8 @@ cd libmesh
 mkdir 1.0.0
 cd 1.0.0 
 wget https://github.com/libMesh/libmesh/releases/download/v1.0.0/libmesh-1.0.0.tar.gz
-mv libmesh LIBMESH
+tar xvfz libmesh-1.0.0.tar.gz
+mv libmesh-1.0.0 LIBMESH
 ```
 
 *First, a debug build:*
