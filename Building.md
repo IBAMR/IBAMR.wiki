@@ -39,6 +39,8 @@ mkdir linux
 Currently, IBAMR requires Boost version greater than or equal to 1.57
 
 **NOTE:** A subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
+**NOTE:** If you will be using the optional package libMesh, it is necessary to use an external boost.
+
 ```
 cd $HOME/sfw/linux
 mkdir boost
@@ -365,7 +367,6 @@ export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 make
 make install
 ```
-**NOTE** Providing the environment variable BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libMesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
 
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
@@ -399,7 +400,6 @@ make
 make install
 
 ```
-**NOTE** Providing the environment variable $BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libmesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
 
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
