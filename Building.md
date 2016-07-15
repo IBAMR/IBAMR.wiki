@@ -366,6 +366,7 @@ make
 make install
 ```
 **NOTE** Providing the environment variable BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libMesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
+
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 *Then, an optimized build.*
@@ -399,6 +400,7 @@ make install
 
 ```
 **NOTE** Providing the environment variable $BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libmesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
+
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 ## IBAMR
