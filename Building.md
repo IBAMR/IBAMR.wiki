@@ -343,6 +343,7 @@ mv libmesh-1.0.0 LIBMESH
 cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-debug
 cd objs-debug
+export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 ../LIBMESH/configure \
   --prefix=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-debug \
   --with-methods=dbg \
@@ -352,7 +353,6 @@ cd objs-debug
   CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
   FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
   F77=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
-  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-triangle \
   --disable-cxx11 \
   --disable-openmp \
@@ -365,7 +365,7 @@ cd objs-debug
 make
 make install
 ```
-
+**NOTE** Providing the environment variable BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libMesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 *Then, an optimized build.*
@@ -375,7 +375,7 @@ make install
 cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-opt
 cd objs-opt
-
+export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 ../LIBMESH/configure \
   --prefix=$HOME/sfw/linux/libmesh/1.0.0/1.0.0-opt \
   --with-methods=opt \
@@ -385,7 +385,6 @@ cd objs-opt
   CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
   FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
   F77=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
-  --with-boost=$HOME/sfw/linux/boost/1.6.0 \
   --enable-triangle \
   --disable-cxx11 \
   --disable-openmp \
@@ -399,7 +398,7 @@ make
 make install
 
 ```
-
+**NOTE** Providing the environment variable $BOOST_ROOT is incompatible with the option --with-boost=(path to boost). Only provide the BOOST_ROOT variable or libmesh will revert to its bundled boost. It is important to use the same implementation of boost for all third party libraries as well as IBAMR.
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 ## IBAMR
