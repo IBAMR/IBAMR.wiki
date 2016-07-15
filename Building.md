@@ -39,6 +39,7 @@ mkdir linux
 Currently, IBAMR requires Boost version greater than or equal to 1.57
 
 **NOTE:** A subset of Boost 1.60 is bundled with IBAMR and is built automatically by IBAMR `configure`. It is also possible to use an external installation of Boost with IBAMR.
+
 **NOTE:** If you will be using the optional package libMesh, it is necessary to use an external boost.
 
 ```
