@@ -245,12 +245,12 @@ tar xvfz SAMRAI-v2.4.4.tar.gz
 mv SAMRAI SAMRAI-2.4.4
 ```
 
-Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-100922.gz](http://ibamr.googlecode.com/files/SAMRAI-v2.4.4-patch-100922.gz):
+Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
 
 ```
 cd SAMRAI-2.4.4
 ./source/scripts/includes --link
-gunzip -c path/to/SAMRAI-v2.4.4-patch-100922.gz | patch -p2
+gunzip -c path/to/SAMRAI-v2.4.4-patch-121212.gz | patch -p2
 ```
 
 Next, configure and compile a debugging build of SAMRAI:
