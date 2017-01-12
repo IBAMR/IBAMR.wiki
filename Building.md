@@ -49,6 +49,8 @@ cd boost
 tar xvfz path/to/boost_1_60_0.tar.gz
 mv boost_1_60_0 1.6.0
 export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
+mkdir $BOOST_ROOT/include
+ln -s $BOOST_ROOT/boost $BOOST_ROOT/include
 ```
 ### [Eigen](http://eigen.tuxfamily.org)
 Currently, IBAMR requires Eigen version greater than or equal to 3.2.1
@@ -328,6 +330,7 @@ make install
 (optional)
 
 IBAMR currently uses libMesh version 1.0.0
+If you will be using libMesh, you **MUST** use an [external build of boost](https://github.com/IBAMR/IBAMR/wiki/Building#boost) for both IBAMR and libMesh. 
 
 ```
 cd $HOME/sfw/linux
