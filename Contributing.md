@@ -105,7 +105,50 @@ _Redacted and annotated_
 ```
 
 ## How to build an external application
-> TODO
+To compile an application that depends on the IBAMR library, the following Makefile should get you started:
+
+```
+######################################################################
+## Here specify the location of the IBAMR source and the location
+## where IBAMR has been built.
+IBAMR_SRC_DIR = /path/to/IBAMR_SRC_DIR
+IBAMR_BUILD_DIR = /path/to/IBAMR_BUILD_DIR
+
+######################################################################
+## Include variables specific to the particular IBAMR build.
+include $(IBAMR_BUILD_DIR)/config/make.inc
+
+## Needed for Xcode to capture compiler errors and warnings.
+ifdef XCODE_VERSION_ACTUAL
+CXXFLAGS += -fno-color-diagnostics
+endif
+
+######################################################################
+## Build the application.
+##
+## NOTE: The following assumes that all .cpp files in the present
+##       directory are used to build the executable.
+SRC = $(wildcard *.cpp)
+CPPFLAGS += -MD -MP
+OBJS = $(SRC:%.cpp=%.o) $(IBAMR_LIB_2D) $(IBTK_LIB_2D)
+
+# These targets can be named whatever you like -- the -DNDIM variable is set to 2 or 3, 
+# depending on if you want to use the 2D library or the 3D library.
+
+main2d: $(OBJS)
+	$(CXX) $(CXXFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -DNDIM=2 -o $@
+
+
+main3d: $(OBJS)
+	$(CXX) $(CXXFLAGS) $(LDFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -DNDIM=3 -o $@
+
+clean:
+	$(RM) main2d main3d
+	$(RM) *.o *.lo *.objs *.ii *.int.c 
+	$(RM) -r .libs
+
+-include $(SRC:%.cpp=%.d)
+```
 
 ## How to add to the library
 If you are modifying code in existing files, there is no need to modify any of the make files. 
