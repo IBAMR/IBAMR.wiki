@@ -105,7 +105,7 @@ _Redacted and annotated_
 ```
 
 ## How to build an external application
-To compile an application that depends on the IBAMR library, the following Makefile should get you started:
+To compile an application that depends on the IBAMR library, the placing the following text in a file name  `Makefile` in the directory that contains the source code for your application should get you started:
 
 ```
 ######################################################################
@@ -149,6 +149,8 @@ clean:
 
 -include $(SRC:%.cpp=%.d)
 ```
+
+Then, for this example, `make main3d` would compile the 3D version of this application.
 
 ## How to add to the library
 If you are modifying code in existing files, there is no need to modify any of the make files. 
