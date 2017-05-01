@@ -105,9 +105,9 @@ _Redacted and annotated_
 ```
 
 ## How to build an external application
-To compile an application that depends on the IBAMR library, it is necessary to link to the IBAMR library, and it is useful if `make` is 
 
-Example Makefile for 2D application:
+To compile an application that depends on the IBAMR library, it is necessary to link to the IBAMR library. The following Example Makefile for 2D application demonstrates one way to do this:
+
 ```
 ######################################################################
 ## Here specify the location of the IBAMR source and the location
@@ -130,6 +130,7 @@ endif
 ##
 ## NOTE: The following assumes that all .cpp files in the present
 ##       directory are used to build the executable.
+
 SRC = $(wildcard *.cpp)
 CPPFLAGS += -MD -MP
 PDIM = 2
@@ -146,7 +147,7 @@ clean:
 ```
 
 Then, for this example, `make main2d` would compile the application using the 2D libraries. 
-Setting PDIM = 2 and other instances of `2D` to `3D` would make this compile against the 3D libraries.
+Setting PDIM = 3 and other instances of `2D` to `3D` would make this compile against the 3D libraries.
 
 ## How to add to the library
 If you are modifying code in existing files, there is no need to modify any of the make files. 
