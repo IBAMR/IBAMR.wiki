@@ -136,4 +136,4 @@ Since `example.cpp` does not have a main method due to how it is invoked in the 
  output_data(Pointer<PatchHierarchy<NDIM> > patch_hierarchy,
 ```
 
-Now, with the aforementioned Makefile in place, you can run `make main2d` and the example will compile and can be run by invoking `./main2d input2d`. From there, you can modify the application to meet your needs.
+Now, with the aforementioned [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in place, you can run `make main2d` and the example will compile and can be run by invoking `./main2d input2d`. From there, you can modify the application to meet your needs.
