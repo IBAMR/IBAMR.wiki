@@ -1,4 +1,14 @@
-Example applications that demonstrate the construction of models using the different methods available through IBAMR can be found in the following locations:
+Packaged with the library are a number of example applications that demonstrate the construction of models using the methods available through IBAMR.
+
+# Contents
+* [Where are the examples?](#locations-of-the-examples)
+* [Which of the files contains the source code?](#example-source-code)
+* [How to run the examples in the library](#how-to-run-the-examples-in-the-library)
+* [Translating examples into your own application](#translating-examples-into-your-own-application)
+
+# Locations of the examples
+
+Examples can be found in the following locations:
 
 ```
 IBAMR_SRC_DIR
@@ -28,7 +38,7 @@ IBAMR_SRC_DIR
 │   │   ├── SCPoisson
 │   │   └── VCLaplace
 ```
-# Where is the code?
+# Example source code
 The example source code can be found in the file named `example.cpp` in each of these examples. You will notice that these files do not contain a main method. Rather, the example is run from within either `ex_main.cpp` or `test_main.cpp` which contain main methods. 
 
 This is simply a convenience to enable their usage as a part of the (still developing) automated testing executed by our continuous integration system.
@@ -56,7 +66,7 @@ Then, it is be necessary to create a Makefile in your applications directory (he
 
 Since `example.cpp` does not have a main method due to how it is invoked in the library, you must
 
-1) re-name the method named `bool run_example` to `int main and discard arugments other than `argc` and `argv`
+1) Re-name the method named `bool run_example` to `int main and discard arugments other than `argc` and `argv`
 ```diff
   *                                                                             *
   *******************************************************************************/
