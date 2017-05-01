@@ -17,6 +17,8 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 
 * [How get a new directory to build](#how-get-a-new-directory-to-build)
 
+* [Tests](#tests)
+
 * [Code Formatting](#code-formatting)
 
 * [When to format](#when-to-format)
@@ -190,6 +192,13 @@ if LIBMESH_ENABLED
 
 ### How get a new directory to build
 > TODO
+
+## Tests
+Currently, the majority of the tests in the library are integration tests, specifically usage model tests, that ensure that example applications compile, run, and re-produce results within an acceptable error margin of analytic or past results.
+
+>Note: It is a goal of the development team to move towards more granular unit tests where individual classes and methods are tested. 
+
+More about how to use the `gtest` library to write tests for your contributions can be found [in GTESTS.md in the source directory](https://github.com/IBAMR/IBAMR/blob/master/GTESTS.md).
 
 ## Code Formatting
 `clang-format` is recommended as a tool to format your code to make sure to conform to the code-style that is used in the IBAMR project. Pre-commit hooks can be set up that check to see if you have formatted the code in conformation to the standards set in `.clang-format`, located in the root directory of IBAMR. 
