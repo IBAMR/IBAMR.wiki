@@ -108,6 +108,7 @@ _Redacted and annotated_
 To compile an application that depends on the IBAMR library, it is necessary to link to the IBAMR library, and it is useful if `make` is 
 
 Example Makefile for 2D application:
+```
 ######################################################################
 ## Here specify the location of the IBAMR source and the location
 ## where IBAMR has been built.
