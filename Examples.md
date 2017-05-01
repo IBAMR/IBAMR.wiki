@@ -29,7 +29,9 @@ IBAMR_SRC_DIR
 │   │   └── VCLaplace
 ```
 # Where is the code?
-The example source code can be found in the file named `example.cpp` in each of these examples. You will notice that these files do not contain a main method. Rather, the example is run from within either `ex_main.cpp` or `test_main.cpp`, which contain main methods. This is simply a convenience to enable their usage as a part of the (still developing) automated testing executed by our continuous integration system.
+The example source code can be found in the file named `example.cpp` in each of these examples. You will notice that these files do not contain a main method. Rather, the example is run from within either `ex_main.cpp` or `test_main.cpp` which contain main methods. 
+
+This is simply a convenience to enable their usage as a part of the (still developing) automated testing executed by our continuous integration system.
 
 # How to run the examples in the library
 To run the examples, navigate to the example you are interested in and run `make examples`. This will create executables named `main2d` and `main3d` (not all examples will generate both, some examples are only 2d or only 3d). 
