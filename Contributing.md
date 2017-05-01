@@ -105,12 +105,13 @@ _Redacted and annotated_
 ```
 
 ## How to build an external application
-To compile an application that depends on the IBAMR library, the placing the following text in a file name  `Makefile` in the directory that contains the source code for your application should get you started:
+To compile an application that depends on the IBAMR library, it is necessary to link to the IBAMR library, and it is useful if `make` is 
 
-```
+Example Makefile for 2D application:
 ######################################################################
 ## Here specify the location of the IBAMR source and the location
 ## where IBAMR has been built.
+
 IBAMR_SRC_DIR = /path/to/IBAMR_SRC_DIR
 IBAMR_BUILD_DIR = /path/to/IBAMR_BUILD_DIR
 
@@ -130,27 +131,21 @@ endif
 ##       directory are used to build the executable.
 SRC = $(wildcard *.cpp)
 CPPFLAGS += -MD -MP
+PDIM = 2
 OBJS = $(SRC:%.cpp=%.o) $(IBAMR_LIB_2D) $(IBTK_LIB_2D)
 
-# These targets can be named whatever you like -- the -DNDIM variable is set to 2 or 3, 
-# depending on if you want to use the 2D library or the 3D library.
-
 main2d: $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -DNDIM=2 -o $@
-
-
-main3d: $(OBJS)
-	$(CXX) $(CXXFLAGS) $(LDFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -DNDIM=3 -o $@
-
+	$(CXX) $(CXXFLAGS) $(OBJS) $(LDFLAGS) $(LIBS) -DNDIM=$(PDIM) -o $@
 clean:
-	$(RM) main2d main3d
+	$(RM) main2d
 	$(RM) *.o *.lo *.objs *.ii *.int.c 
 	$(RM) -r .libs
 
 -include $(SRC:%.cpp=%.d)
 ```
 
-Then, for this example, `make main3d` would compile the 3D version of this application.
+Then, for this example, `make main2d` would compile the application using the 2D libraries. 
+Setting PDIM = 2 and other instances of `2D` to `3D` would make this compile against the 3D libraries.
 
 ## How to add to the library
 If you are modifying code in existing files, there is no need to modify any of the make files. 
