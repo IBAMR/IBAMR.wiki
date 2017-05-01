@@ -153,10 +153,10 @@ Setting PDIM = 3 and other instances of `2D` to `3D` would make this compile aga
 If you are modifying code in existing files, there is no need to modify any of the make files. 
 
 ### Adding a new class to an existing directory
-If you are adding a new class to an existing directory in `src`, you need to place the header with the class declaration in `include/ibamr/` and modify the `lib/Makefile.am` to build the new code with `make lib` is invoked in the build directory.
+If you are adding a new class to an existing directory in `src`, you need to place the header with the class declaration in `include/ibamr/` and modify the `lib/Makefile.am` to build the new code when `make lib` is invoked in the build directory.
 
 Example:
-I'm going to add a new class called GreatUtility. It will be implemented in MyGreatUtility.cpp and availble to other developers via `#include "ibamr/GreatUtility.h"`
+I'm going to add a new class called GreatUtility. It will be implemented in MyGreatUtility.cpp and available to other developers via `#include "ibamr/GreatUtility.h"`
 
 It will be included in both 2D and 3D versions of the library, so I add it to the definition of `DIM_INDEPENDENT_SOURCES` in `lib/Makefile.am`
 
