@@ -27,7 +27,7 @@ These instructions describe building and installing IBAMR and its required third
 
 ## Third-party libraries
 
-###Setup
+### Setup
 ```
 cd $HOME
 mkdir sfw
@@ -326,7 +326,7 @@ make
 make install
 ```
 
-###[libMesh](http://libmesh.github.io/)
+### [libMesh](http://libmesh.github.io/)
 (optional)
 
 IBAMR currently uses libMesh version 1.0.0
@@ -425,9 +425,9 @@ Next, configure and compile a debugging build of IBAMR:
 cd $HOME/sfw/ibamr
 mkdir ibamr-objs-dbg
 cd ibamr-objs-dbg
-setenv BOOST_ROOT $HOME/sfw/linux/boost/1.6.0
-setenv PETSC_ARCH linux-debug
-setenv PETSC_DIR $HOME/sfw/petsc/3.7.2
+export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
+export PETSC_ARCH=linux-debug
+export PETSC_DIR=$HOME/sfw/petsc/3.7.2
 ../IBAMR/configure \
   CFLAGS="-g -O1 -Wall" \
   CXXFLAGS="-g -O1 -Wall" \
