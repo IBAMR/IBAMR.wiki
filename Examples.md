@@ -62,7 +62,7 @@ $ cp example.cpp input2d ~/my_ibamr_app/.
 $ ls ~/my_ibamr_app/
 example.cpp  input2d
 ```
-Then, it is be necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in your applications directory (here it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application)
+Then, it is necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in your application's directory (for this example, it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application)
 
 Since `example.cpp` does not have a main method due to how it is invoked in the library, you must
 
