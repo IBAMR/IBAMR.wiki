@@ -49,7 +49,7 @@ You can then run the example by invoking `./main2d input2d` or `./main3d input3d
 
 # Translating examples into your own application
 
-Say, for example, you would like to make a model much like the one found in `IBAMR_SRC_DIR/examples/IBFE/explicit/ex0`.
+Say, for example, you would like to make a model much like the 2D one found in `IBAMR_SRC_DIR/examples/IBFE/explicit/ex0`. 
 
 You could do the following:
 
@@ -62,7 +62,7 @@ $ cp example.cpp input2d ~/my_ibamr_app/.
 $ ls ~/my_ibamr_app/
 example.cpp  input2d
 ```
-Then, it is be necessary to create a Makefile in your applications directory (here it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application)
+Then, it is be necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in your applications directory (here it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application)
 
 Since `example.cpp` does not have a main method due to how it is invoked in the library, you must
 
