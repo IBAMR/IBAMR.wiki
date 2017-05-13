@@ -62,7 +62,7 @@ $ cp example.cpp input2d ~/my_ibamr_app/.
 $ ls ~/my_ibamr_app/
 example.cpp  input2d
 ```
-Then, it is necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in your application's directory (for this example, it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application)
+Then, it is necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki/Linking-to-IBAMR) in your application's directory (for this example, it is `~/my_ibamr_app`) that links to the IBAMR libs properly, an example of which can be found [here](https://github.com/IBAMR/IBAMR/wiki/Linking-to-IBAMR)
 
 Since `example.cpp` does not have a main method due to how it is invoked in the library, you must
 
@@ -136,6 +136,6 @@ Since `example.cpp` does not have a main method due to how it is invoked in the 
  output_data(Pointer<PatchHierarchy<NDIM> > patch_hierarchy,
 ```
 
-Now, with the aforementioned [Makefile](https://github.com/IBAMR/IBAMR/wiki/Contributing#how-to-build-an-external-application) in place, you can run `make main2d` and the example will compile and can be run by invoking `./main2d input2d`. From there, you can modify the application to meet your needs.
+Now, with the aforementioned [Makefile](https://github.com/IBAMR/IBAMR/wiki/Linking-to-IBAMR) in place, you can run `make main2d` and the example will compile and can be run by invoking `./main2d input2d`. From there, you can modify the application to meet your needs.
 
 A similar process can be used for 3D versions of the examples using a makefile that links to the 3D libraries.
