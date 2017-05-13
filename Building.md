@@ -27,6 +27,27 @@ These instructions describe building and installing IBAMR and its required third
 
 ## Third-party libraries
 
+_Jump to library of interest:_
+* [Boost](#boost)
+
+* [Eigen](#eigen)
+
+* [hdf5](#hdf5)
+
+* [Silo](#silo)
+
+* [muParser](#muparser)
+
+* [Hypre](#hypre)
+
+* [PETSc](#petsc)
+
+* [SAMRAI](#samrai)
+
+* [libMesh](#libmesh)
+
+* [IBAMR](#ibamr)
+
 ### Setup
 ```
 cd $HOME
@@ -52,6 +73,8 @@ export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 mkdir $BOOST_ROOT/include
 ln -s $BOOST_ROOT/boost $BOOST_ROOT/include
 ```
+> Notice it is not necessary to build Boost
+
 ### [Eigen](http://eigen.tuxfamily.org)
 Currently, IBAMR requires Eigen version greater than or equal to 3.2.1
 
@@ -117,6 +140,7 @@ If you do not have the GNU readline library installed, you may need `--without-r
 
 IBAMR requires that MPI be available but does not require the use of a specific MPI library. 
 **We recommend to use a system-provided MPI installation if available.**
+** It is also possible to have PETSc download and install an MPI implementation instead of building it yourself **
 If you will be using your system MPI, skip this step and wherever you see the path to the OpenMPI compilers specified, replace it with the path to your system's MPI compilers.
 
 If you do not have a system MPI installation available, we recommend using the most recent version of OpenMPI.
@@ -152,7 +176,7 @@ export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
 
 to your `~/.bashrc` file.
 
-###[Hypre](http://acts.nersc.gov/hypre/)
+### [Hypre](http://acts.nersc.gov/hypre/)
 
 IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install hypre.
 
