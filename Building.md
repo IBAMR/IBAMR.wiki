@@ -211,12 +211,9 @@ export PETSC_ARCH=linux-debug
   --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
   --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
   --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
-  --with-default-arch=0 \
-  --PETSC_ARCH=$PETSC_ARCH \
   --with-debugging=1 \
   --with-c++-support \
-  --with-hypre=1 \
-  --download-hypre=1
+  --download-hypre
 make
 make test
 ```
