@@ -89,6 +89,8 @@ We recommend using the latest available version of HDF5 (currently 1.8.16), but 
 ```
 cd $HOME/sfw/linux
 
+mkdir hdf5
+cd hdf5
 tar xvjf path/to/hdf5-1.8.16.gz.bz2
 cd hdf5-1.8.16
 ./configure \
