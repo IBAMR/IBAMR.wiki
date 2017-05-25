@@ -35,7 +35,14 @@ Have "master" Jenkins spin up "worker" Jenkins in containers (i.e. Docker) to is
 
 
 ## Execute Tests
-> #TODO
+Currently, in the `Build` portion of the job configuration, there is an `Execute Shell` step. Here, each job defines environment variables that determine, for example, what `$PETSC_DIR` the job will use. In this way, we can run multiple jobs in different environments with the same test script.
+
+Pull request jobs execute the shell script named `.jenkins_quicktest`
+The jobs that run during the night run a script named `.jenkins_fulltest`
+
+The purpose behind having two different scripts is that we want *quick* results from pull request tests! But, by definition, they are less thorough. So we run `.jenkins_fulltest` overnight so it can run long-running tests.
+
+Note: Jenkins must have permission to execute these files! It also must have permission to read any other files it uses. 
 
 ## Generate Test Reports
 > #TODO
