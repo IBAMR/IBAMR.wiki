@@ -48,10 +48,14 @@ Note: Jenkins must have permission to execute these files! It also must have per
 > #TODO
 
 ## Email options
-> #TODO
+The [email extension plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-ext+plugin) allows jobs to email the user that broke the build a copy of the build log.
 
 ## Trigger Jobs
-> #TODO
+There are several ways to trigger jobs in Jenkins. 
+1) Polling -- Instead of getting notified by the host for the git repository, Jenkins can poll the repository on a user-specified schedule to check for changes
+2) Webhooks -- This is how we have the Pull Request jobs set up. GitHub notifies Jenkins that a change has been made.
+3) Schedule -- Similar to scheduling a `cron` job, under `Build Triggers` one can select the option to `Build periodically`
+![Schedule Jobs](https://docs.google.com/drawings/d/1aHoY0-puscHgc7PpLmeHxwuKLtMbprUi0cELxvC96is/pub?w=960&h=720) 
 
 ## GitHub Pull Request Builder Plugin
 
