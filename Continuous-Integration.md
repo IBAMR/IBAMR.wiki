@@ -1,0 +1,155 @@
+# Continuous Integration (with Jenkins)
+> Please send any questions about this document or report any errors to ibamr-dev@googlegroups.com 
+
+# Contents
+* [Execute tests](#execute-tests)
+* [Generate test reports from unit tests](#generate-test-reports)
+* [Email options](#email-options)
+* [Trigger jobs](#trigger-jobs)
+* [GitHub Pull Request Builder Plugin](#github-pull-request-builder-plugin)
+
+## Execute Tests
+> #TODO
+
+## Generate Test Reports
+> #TODO
+
+## Email options
+> #TODO
+
+## Trigger Jobs
+> #TODO
+
+## GitHub Pull Request Builder Plugin
+
+These instructions are for setting up the GitHub Pull Request Builder Plugin from a clean install of Jenkins.
+If you allready have the plugin installed, jump to: [setting up a new job](#create-a-job-in-jenkins-to-monitor-and-test-the-pull-requests-for-your-github-repository)
+
+## Section Contents
+* [Server Setup](#server-setup)
+* [Install Github Pull Request Builder Plugin](#install-github-pull-request-builder-plugin)
+* [Create GitHub user on Jenkins](#create-github-user-on-jenkins)
+* [Set up GitHub Pull Request Plugin](#set-up-github-pull-request-plugin)
+* [Set up the GitHub repository](#set-up-the-github-repository)
+* [Create a new Jenkins job using GHPRB](#create-a-job-in-jenkins-to-monitor-and-test-the-pull-requests-for-your-github-repository)
+* [Additional Resources](#additional-resources)
+
+## Server Setup
+* Have your system administrator setup Jenkins on a server to which you have ssh access. This document assumes they also create your user account and set up the proxy so you may access the Jenkins UI via your web browser.
+
+* Set up any dependencies you may have for building your software project on the server, and ensure that the Jenkins user will have access to the directories in which they reside. (i.e. proper use of `umask` and `chmod` to set file permissions such that the Jenkins user has read,write, and execute permission)
+
+* This server must be visible to github -- one way you can achieve this if the server is behind a firewall is to whitelist github ip's. (Resource:  https://help.github.com/articles/what-ip-addresses-does-github-use-that-i-should-whitelist/ )
+
+* You will need to create a GitHub user account for Jenkins. (ex: `jenkins_github_bot`) This will also require you to create an email account for Jenkins. Save these usernames in a secure location.
+
+## Install Github Pull Request Builder Plugin
+Navigate to the web address at which your Jenkins instance is hosted. Login and click on `Manage Jenkins`  from your main view.
+
+Now click on `Manage Plugins`. You must install the `Git plugin`, `GitHub plugin`, and the `GitHub Pull Request Builder` plugins. There are many plugins that have similar names, but these are the exact names of the ones you need. It may suggest that you also update other plugins and will prompt you to restart Jenkins.
+
+## Create GitHub user on Jenkins
+When GitHub sends its POST requests to Jenkins, in order for Jenkins to receive it must both be able to access the server from the web, but also have "read" privileges to Jenkins itself. This can be accomplished in multiple ways, and the following is one way.
+
+From the main screen, click on `Manage Jenkins`, then scroll down to find and click on `Manage Users`. Create a user named `github_jenkins_user` or whatever you deem appropriate and save this username and password in a secure location.
+
+Starting again at the main screen, click on `Manage Jenkins`, then `Configure Global Security`. Assuming `Enable security` is checked, there is a section where you can select `Matrix-based security`. In the `Overall` section of the grid that appears, allow your `github_jenkins_user` user to have `Read` privileges (and no other).
+
+## Set up GitHub Pull Request Plugin 
+From the main screen, click on `Manage Jenkins`. Then click on `Configure System`. 
+
+Assure that under `Jenkins Location`, that the `Jenkins URL` field is filled out with the URL at which you can view the Jenkins main screen from a web browser. 
+
+In the `System Admin e-mail address`, allow Jenkins to send emails by filling out this field with `jenkins@examplehostname.com`.
+
+Under the `GitHub` heading, there are several things you must do. Firstly, in the `API URL` make sure it says `https://api.github.com`.
+
+Then click on any `Advanced Options` buttons you may see to reveal the option `Manage additional GitHub action`, where you will find the option `Convert login and password to token`. Use your `jenkins_github_bot` username and password (for GitHub) to create a token. 
+
+You may need to save your changes and come back to the `Manage Jenkins` page for these changes to propagate. Then come back to the `GitHub` heading and under the `GitHub Server` area there is a field named `Credentials`. Select the now-available option that is described as something like `auto generated token credentials for jenkins_github_bot`. You may now test your credentials from this view. 
+
+Make sure the `manage hooks` check-box immediately below this area is selected.
+
+Under `E-mail Notification`, in the `SMTP server` field, write `localhost`.
+
+Under `GitHub Pull Request Builder`, ensure that the `GitHub Server API URL` field also says `https://api.github.com`. 
+
+In this same area, in the `Credentials` field, add and use the credentials with the Jenkins GitHub user name (ex: `jenkins_github_bot`) and password. 
+
+Click on any `Advanced options` buttons you may see and make sure the 	`Use comments to report results when updating commit status fails"` and `Use comments to report intermediate phases: triggered et al` check boxes are selected. You can also view and edit the key phrases here that you will use to trigger builds or skip builds on GitHub.
+
+Save all your changes.
+
+## Set up the GitHub repository
+*This section assumes you have a repository in mind for using this feature, and that you are an administrator for this repository. If you are using one computer to set this up, this stage will require logging in and out of several accounts repetitively, so you may elect to work on two machines in tandem if that is an easy option (but by no means necessary).*
+
+Go to your GitHub repository URL. Under `Settings` go to `Collaborators & teams`. Add your `jenkins_github_bot` as a collaborator and give this user Admin privileges. This is necessary because Jenkins will modify the webhooks we setup once it has established a connection.
+
+You will need to login to your `jenkins_github_bot` webmail that you created the `jenkins_github_bot` account with (I used gmail). There you will find an email with instructions on how to accept this invitation to be a collaborator. 
+
+Back on your GitHub repository page, in your personal administrator account, again in the `Settings` tab, go to `Webhooks & services`. 
+
+Under `Add service`, add the `Jenkins (GitHub plugin)`.
+
+Navigate to the detailed view of this webhook's setup, where you will find the `Jenkins hook URL` field. Here (with your correct hostname and credentials) enter 
+
+`github_jenkins_user:password@https://examplehostname.com/github-webhook`
+
+Make sure `Active` check-box is selected. Update the service. You may also test the connection from this view.
+
+Now, again, in `Webhooks & services`, Under `Add service`, add the `Jenkins (Git plugin)`.
+
+Navigate to the detailed view of this webhook's setup, where you will find the `Jenkins hook url` field. Here (with your correct hostname and credentials) enter 
+
+`github_jenkins_user:password@https://examplehostname.com/`
+
+Make sure `Active` check-box is selected. Update the service. You may also test the connection from this view.
+
+At some point once this connection has been established you will notice that Jenkins creates some new items under the `Webhooks` section in the `Webhooks & services` view.
+
+## Create a job in Jenkins to monitor and test the pull requests for your GitHub repository
+*All your pull requests will be built under this job, in one workspace. It is managed separately from any other jobs you may be running.*
+
+From the main view in Jenkins, select `New Item`.
+Enter a suitable name for your job (ex: `MyRepo_Pull_Request_Builder`).
+Select `Freestyle Project` and click `OK` at the bottom of the screen.
+
+You will then immediately be taken to the job's `Configure` page, that you will be able to modify at any later time by going to your job's view and clicking the `Configure` option.
+
+Here there are many options, not all of which I will cover as there are many factors that will influence your decisions. 
+
+In order to enable the GitHub Pull Request plugin, it is necessary that you do the following:
+
+Under `General`:
+* Select  `GitHub project` and provide URL for repository (**without** .git ending)
+
+Under `Source Code Management`:
+* Select `Git` and provide URL for repository (**with** .git ending)
+* Select your `jenkins_github_bot` credentials that you provided earlier
+* Under `Advanced`, find the `Refspec` field and provide exactly`+refs/pull/*:refs/remotes/origin/pr/*`
+* In the `Branch Specifier` field provide `${sha1}`.
+
+Under `Build Triggers`:`
+* Select `GitHub Pull Request Builder`
+* In the `Admin list` provide the **GitHub** usernames for individuals whom you would like to be "trusted" by Jenkins to build any pull requests they provide or approve for testing.
+* Select the `Use github hooks for build triggering` check-box
+
+Under `Build Environment`:
+* Select `Set GitHub commit status with custom context and message (Must configure upstream job using GHPRB trigger)` (There are some options here you may want to customize)
+
+Under `Build`
+* Select `Add build step` and select `Set build status to "pending" ...`
+
+Save your changes! You may need to wait a few minutes for everything to settle out.
+
+To test already extant pull requests you must manually trigger a build, and this did not work perfectly for me. Future pull requests should trigger a build without a problem, though.
+
+## Additional Resources
+- Pull Request Builder wiki:  
+https://wiki.jenkins-ci.org/display/JENKINS/GitHub+pull+request+builder+plugin
+
+- YouTube screenshot tutorial on setting up Jenkins on AWS EC2 instance : https://youtu.be/1JSOGJQAhtE
+
+- Older tutorials on setting up Pull Request Builder Plugin (some information outdated) 
+http://jakubstas.com/github-and-jenkins-pull-request-checking/
+http://brknthmb.com/post/75173073594/jenkins-using-the-github-pull-request-builder
