@@ -1,12 +1,38 @@
 # Continuous Integration (with Jenkins)
-> Please send any questions about this document or report any errors to ibamr-dev@googlegroups.com 
+
+Currently, IBAMR uses a self-hosted Jenkins instance to track pull requests to the GitHub repository as well as the  master branch. 
+
+This document's purpose is to serve as a starting point for IBAMR developers who are responsible for maintaining and extending the functionality of our current continuous integration system.
+
+> Please send any questions about this document or report any errors to 
+> ibamr-dev@googlegroups.com 
 
 # Contents
+* [About Jenkins](#about-jenkins)
+* [Future Goals](#future-goals)
 * [Execute tests](#execute-tests)
 * [Generate test reports from unit tests](#generate-test-reports)
 * [Email options](#email-options)
 * [Trigger jobs](#trigger-jobs)
 * [GitHub Pull Request Builder Plugin](#github-pull-request-builder-plugin)
+
+## About Jenkins
+Jenkins is an open source project with a great proliferation of plug-ins. Chances are, if you wish there was a feature, someone has already created a plug-in to provide it. The best way to start learning about Jenkins is to read some tutorials. [Here is one to start with!](https://www.edureka.co/blog/jenkins-tutorial/)
+
+The official Jenkins documentation is hosted at: [https://jenkins.io/doc/](https://jenkins.io/doc/)
+
+## Future Goals
+#### Use .yml files to define jobs
+This would put our job definition under version control, and minimize cost of potential server outage.
+
+* [Convert XML job definitions to YAML](https://github.com/ktdreyer/jenkins-job-wrecker)
+* [Jenkins Job Builder](https://docs.openstack.org/infra/jenkins-job-builder/)
+
+#### Use containerization to isolate job environments
+Have "master" Jenkins spin up "worker" Jenkins in containers (i.e. Docker) to isolate jobs from each other
+
+* [Docker tutorial](https://www.edureka.co/blog/docker-tutorial?utm_source=blog&utm_medium=left-menu&utm_campaign=jenkins-tutorial)
+
 
 ## Execute Tests
 > #TODO
