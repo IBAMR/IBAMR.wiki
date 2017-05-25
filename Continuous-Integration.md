@@ -45,7 +45,7 @@ The purpose behind having two different scripts is that we want *quick* results 
 Note: Jenkins must have permission to execute these files! It also must have permission to read any other files it uses. 
 
 ## Generate Test Reports
-> #TODO
+[See the `output` section from the documentation on IBAMR tests](https://github.com/IBAMR/IBAMR/wiki/Tests-for-IBAMR#output)
 
 ## Email options
 The [email extension plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-ext+plugin) allows jobs to email the user that broke the build a copy of the build log.
