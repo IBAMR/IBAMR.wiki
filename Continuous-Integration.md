@@ -25,7 +25,7 @@
 These instructions are for setting up the GitHub Pull Request Builder Plugin from a clean install of Jenkins.
 If you allready have the plugin installed, jump to: [setting up a new job](#create-a-job-in-jenkins-to-monitor-and-test-the-pull-requests-for-your-github-repository)
 
-## Section Contents
+#### Section Contents
 * [Server Setup](#server-setup)
 * [Install Github Pull Request Builder Plugin](#install-github-pull-request-builder-plugin)
 * [Create GitHub user on Jenkins](#create-github-user-on-jenkins)
