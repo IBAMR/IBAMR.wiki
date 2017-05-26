@@ -9,6 +9,7 @@ This document's purpose is to serve as a starting point for IBAMR developers who
 
 # Contents
 * [About Jenkins](#about-jenkins)
+* [Getting started](#getting-started)
 * [Future Goals](#future-goals)
 * [Execute tests](#execute-tests)
 * [Generate test reports from unit tests](#generate-test-reports)
@@ -17,9 +18,31 @@ This document's purpose is to serve as a starting point for IBAMR developers who
 * [GitHub Pull Request Builder Plugin](#github-pull-request-builder-plugin)
 
 ## About Jenkins
-Jenkins is an open source project with a great proliferation of plug-ins. Chances are, if you wish there was a feature, someone has already created a plug-in to provide it. The best way to start learning about Jenkins is to read some tutorials. [Here is one to start with!](https://www.edureka.co/blog/jenkins-tutorial/)
+Jenkins is an open source project with a great proliferation of plug-ins. Chances are, if you wish there was a feature, someone has already created a plug-in to provide it.
 
 The official Jenkins documentation is hosted at: [https://jenkins.io/doc/](https://jenkins.io/doc/)
+
+Jenkins has a user account on both the server it runs on, as well as GitHub. 
+
+You can ask jenkins to re-run tests on the pull requests by commenting several [key phrases](#key-phrases).
+
+**retest this please** -- runs all jobs
+
+**gcc test**           -- runs jobs using gcc compiler
+
+**llvm test**          -- runs jobs using llvm compiler
+
+**opt test**           -- runs optimized build job
+
+## Getting started
+
+The best way to start learning about Jenkins is to read some tutorials. [Here is one to start with!](https://www.edureka.co/blog/jenkins-tutorial/)
+
+Once you have a rough idea of how Jenkins works and you have access to Jenkins (see current user with admin privileges on Jenkins to set up a user account for you), go to the main dashboard. This is where you can see what jobs are running at any given time.
+
+![dashboard](https://docs.google.com/drawings/d/1vxtHsAWyiCsCLmME_1RVXyxN_LOoGf_UvHHcTwc3tIg/pub?w=903&h=260)
+
+If you navigate into the folder `TestFolder`, this is a great place to try setting up a job of your own. Set up a toy project on GitHub and test out whatever configuration you are learning about. If you need access to the "jenkins bot" @jenkinsbot1024, you will need to contact the UNC based development team.
 
 ## Future Goals
 #### Use .yml files to define jobs
@@ -54,7 +77,7 @@ The [email extension plugin](https://wiki.jenkins-ci.org/display/JENKINS/Email-e
 There are several ways to trigger jobs in Jenkins. 
 1) Polling -- Instead of getting notified by the host for the git repository, Jenkins can poll the repository on a user-specified schedule to check for changes
 2) Webhooks -- This is how we have the Pull Request jobs set up. GitHub notifies Jenkins that a change has been made.
-3) Schedule -- Similar to scheduling a `cron` job, under `Build Triggers` one can select the option to `Build periodically`
+3) Schedule -- Similar to scheduling a `cron` job, under `Build Triggers` one can select the option to `Build periodically` More info: [How to schedule jobs in jenkins](https://stackoverflow.com/questions/12472645/how-to-schedule-jobs-in-jenkins)
 ![Schedule Jobs](https://docs.google.com/drawings/d/1aHoY0-puscHgc7PpLmeHxwuKLtMbprUi0cELxvC96is/pub?w=960&h=720) 
 
 ## GitHub Pull Request Builder Plugin
@@ -170,6 +193,12 @@ Under `Build Triggers`:`
 * Select `GitHub Pull Request Builder`
 * In the `Admin list` provide the **GitHub** usernames for individuals whom you would like to be "trusted" by Jenkins to build any pull requests they provide or approve for testing.
 * Select the `Use github hooks for build triggering` check-box
+
+#### Key Phrases
+*The use of key phrases is optional*
+Under `Build Triggers`:
+* In the text box next to `Trigger phrase` you can put a phrase, that if put in the comment on a pull request, will trigger a build.
+
 
 Under `Build Environment`:
 * Select `Set GitHub commit status with custom context and message (Must configure upstream job using GHPRB trigger)` (There are some options here you may want to customize)
