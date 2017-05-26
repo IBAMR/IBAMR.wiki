@@ -45,6 +45,8 @@ Once you have a rough idea of how Jenkins works and you have access to Jenkins (
 
 If you navigate into the folder `TestFolder`, this is a great place to try setting up a job of your own. Set up a toy project on GitHub and test out whatever configuration you are learning about. If you need access to the "jenkins bot" @jenkinsbot1024, you will need to contact the UNC based development team.
 
+[Here is a `hello world` style tutorial](http://www.tutorialspoint.com/jenkins/jenkins_setup_build_jobs.htm) for creating you first Jenkins job.
+
 ## Future Goals
 #### Use .yml files to define jobs
 This would put our job definition under version control, and minimize cost of potential server outage.
