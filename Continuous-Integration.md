@@ -72,9 +72,22 @@ After you do download, build, write, or in anyway create files that Jenkins will
 [File permission calculator](http://permissions-calculator.org/)
 
 ## Additional resources for working with remote server
-Occasionally you may need to copy files back and forth from the remote server to your machine or the other way around.
+To be able to visit the Jenkins UI in your browser or `ssh` into the server, you must be on UNC campus or connected via the [UNC VPN](https://help.unc.edu/help/vpn-installation-and-clients/)
 
-`scp` is your friend for this activity: [example syntax for scp](http://www.hypexr.org/linux_scp_help.php)
+Occasionally you may need to copy files back and forth from the remote server to your machine or the other way around. `scp` is your friend for this activity: [example syntax for scp](http://www.hypexr.org/linux_scp_help.php)
+
+To make it fast and easy to `ssh` into the server, you can set up your `$HOME/.ssh/config` in such a way that you can access the server by simply invoking `ssh name_you_decide`
+```
+cd $HOME
+mkdir -p .ssh # create the directory if it does not allready exist
+vim .ssh/config
+```
+Then, in that file, type:
+```
+Host     name_you_decide
+HostName hostname.unc.edu # replace this with real domain
+User     your_onyen
+```
 
 ## Execute Tests
 Currently, in the `Build` portion of the job configuration, there is an `Execute Shell` step. Here, each job defines environment variables that determine, for example, what `$PETSC_DIR` the job will use. In this way, we can run multiple jobs in different environments with the same test script.
