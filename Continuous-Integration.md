@@ -12,6 +12,7 @@ This document's purpose is to serve as a starting point for IBAMR developers who
 * [Getting started](#getting-started)
 * [Future Goals](#future-goals)
 * [File Permissions](#file-permissions)
+* [Additional resources for working with remote server](#additional-resources-for-working-with-remote-server)
 * [Execute tests](#execute-tests)
 * [Generate test reports from unit tests](#generate-test-reports)
 * [Email options](#email-options)
@@ -69,6 +70,11 @@ In short, at the beginning of each Jenkins `Execute Shell` there is the line `um
 After you do download, build, write, or in anyway create files that Jenkins will need access to, if it only needs `read` permission `chmod 0744` will do, `chmod 0755` will make it readable and executable (necessary for shared libraries), taking care of #2.
 
 [File permission calculator](http://permissions-calculator.org/)
+
+## Additional resources for working with remote server
+Occasionally you may need to copy files back and forth from the remote server to your machine or the other way around.
+
+`scp` is your friend for this activity: [example syntax for scp](http://www.hypexr.org/linux_scp_help.php)
 
 ## Execute Tests
 Currently, in the `Build` portion of the job configuration, there is an `Execute Shell` step. Here, each job defines environment variables that determine, for example, what `$PETSC_DIR` the job will use. In this way, we can run multiple jobs in different environments with the same test script.
