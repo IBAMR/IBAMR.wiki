@@ -62,7 +62,8 @@ Have "master" Jenkins spin up "worker" Jenkins in containers (i.e. Docker) to is
 
 2) Since Jenkins is its own user, if you want Jenkins to be able to read/execute (yes, shared libraries are need `execute` permission to be used) the files you create, it needs permission!
 
-In short, at the beginning of each Jenkins `Execute Shell` there is the line `umask 000`. This takes care of #1
+In short, at the beginning of each Jenkins `Execute Shell` there is the line `umask 000`. This takes care of #1.
+
 After you do download, build, write, or in anyway create files that Jenkins will need access to, if it only needs `read` permission `chmod 0744` will do, `chmod 0755` will make it readable and executable (necessary for shared libraries), taking care of #2.
 
 [File permission calculator](http://permissions-calculator.org/)
