@@ -11,6 +11,7 @@ This document's purpose is to serve as a starting point for IBAMR developers who
 * [About Jenkins](#about-jenkins)
 * [Getting started](#getting-started)
 * [Future Goals](#future-goals)
+* [File Permissions](#file-permissions)
 * [Execute tests](#execute-tests)
 * [Generate test reports from unit tests](#generate-test-reports)
 * [Email options](#email-options)
@@ -56,6 +57,15 @@ Have "master" Jenkins spin up "worker" Jenkins in containers (i.e. Docker) to is
 
 * [Docker tutorial](https://www.edureka.co/blog/docker-tutorial?utm_source=blog&utm_medium=left-menu&utm_campaign=jenkins-tutorial)
 
+## File permissions
+1) Since Jenkins is its own user, if you want to be able to access the files it generates in each job's workspace, you need permission!
+
+2) Since Jenkins is its own user, if you want Jenkins to be able to read/execute (yes, shared libraries are need `execute` permission to be used) the files you create, it needs permission!
+
+In short, at the beginning of each Jenkins `Execute Shell` there is the line `umask 000`. This takes care of #1
+After you do download, build, write, or in anyway create files that Jenkins will need access to, if it only needs `read` permission `chmod 0744` will do, `chmod 0755` will make it readable and executable (necessary for shared libraries), taking care of #2.
+
+[File permission calculator](http://permissions-calculator.org/)
 
 ## Execute Tests
 Currently, in the `Build` portion of the job configuration, there is an `Execute Shell` step. Here, each job defines environment variables that determine, for example, what `$PETSC_DIR` the job will use. In this way, we can run multiple jobs in different environments with the same test script.
