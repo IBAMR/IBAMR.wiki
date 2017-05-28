@@ -213,7 +213,7 @@ export PETSC_ARCH=linux-debug
   --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
   --with-debugging=1 \
   --with-c++-support \
-  --download-hypre
+  --download-hypre=1
 make
 make test
 ```
