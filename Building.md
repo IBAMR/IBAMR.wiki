@@ -180,7 +180,7 @@ to your `~/.bashrc` file.
 
 ### [Hypre](http://acts.nersc.gov/hypre/)
 
-IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install hypre.
+IBAMR requires Hypre version 2.10b or later. We recommend you let PETSc install hypre.
 
 ### [PETSc](http://www.mcs.anl.gov/petsc)
 
