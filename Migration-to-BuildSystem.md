@@ -65,6 +65,12 @@ With these two modules inserted into the system path, we gain access to all subm
      │   ├── regression
      │   └── utilities
 ```
+As well as,
+```
+└── IBAMR
+    ├── packages
+    └── utilities
+```
 
 Additionally, from within packages defined in `$IBAMR_DIR/config/IBAMR/packages` we can define dependencies on other packages defined in that same location (they all might depend on PETSc or the PETSc developers just don't see a need to provide support for them in BuildSystem). An example of this can be seen in how SAMRAI is made to depend on Silo. See `$IBAMR_DIR/config/IBAMR/packages/SAMRAI.py` in the `setupDependencies` method.
 
