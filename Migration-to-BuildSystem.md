@@ -1,5 +1,3 @@
-## Migration to BuildSystem
-
 > #### NOTE: this is internal documentation for those working on the migration to BuildSystem (the build system that PETSc uses). See [Pull Request #11](https://github.com/IBAMR/IBAMR/pull/11) . This is NOT the current build system. For current building instructions see the [Building](https://github.com/IBAMR/IBAMR/wiki/Building) page of the IBAMR wiki.
 
 ### Contents:
