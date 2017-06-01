@@ -672,7 +672,7 @@ Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://
     gunzip -c path/to/SAMRAI-v2.4.4-patch-121212.gz | patch -p2
 
 
-This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file in SAMRAI-2.4.4's source directory located at '$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C'.
+This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file in SAMRAI-2.4.4's source directory located at `$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C`.
 
 ![enter image description here](https://lh3.googleusercontent.com/77CPCoMOUlhgN_zKunbiAYnU9aRy8ozJmKzbXfIQBMGHkUzU6RFaasUp5gyhw4IHmwdvNdo=s0 "Screen Shot 2017-05-28 at 5.00.03 PM.png")
 
@@ -742,7 +742,6 @@ Finally, configure and compile an optimized build of SAMRAI:
 	--enable-opt \
 	--enable-implicit-template-instantiation \
 	--disable-deprecated
-	
 	make
 	make install
 
@@ -754,7 +753,7 @@ Finally, configure and compile an optimized build of SAMRAI:
 
 IBAMR currently uses libMesh version 1.0.0. If you will be using libMesh, you MUST use an external build of boost for both IBAMR and libMesh.
 
- cd $HOME/sfw/sierra
+    cd $HOME/sfw/sierra
     cd libmesh
     mkdir 1.0.0
     cd 1.0.0 
@@ -786,9 +785,9 @@ First, a debug build:
 	--disable-strict-lgpl \
 	--disable-pthreads \
 	--disable-cppthreads \
-	--disable-unique-ptr 
-   make
-   make install
+	--disable-unique-ptr
+        make 
+        make install
 
 Then, an optimized build:
 
