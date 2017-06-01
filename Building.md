@@ -354,7 +354,7 @@ make install
 IBAMR currently uses libMesh version 1.0.0
 If you will be using libMesh, you **MUST** use an [external build of boost](https://github.com/IBAMR/IBAMR/wiki/Building#boost) for both IBAMR and libMesh. 
 
-```
+
 cd $HOME/sfw/linux
 cd libmesh
 mkdir 1.0.0
@@ -362,12 +362,12 @@ cd 1.0.0
 wget https://github.com/libMesh/libmesh/releases/download/v1.0.0/libmesh-1.0.0.tar.gz
 tar xvfz libmesh-1.0.0.tar.gz
 mv libmesh-1.0.0 LIBMESH
-```
+
 
 *First, a debug build:*
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-```
+
 cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-debug
 cd objs-debug
@@ -392,14 +392,14 @@ export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 
 make
 make install
-```
+
 
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 *Then, an optimized build.*
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-```
+
 cd $HOME/sfw/linux/libmesh/1.0.0
 mkdir objs-opt
 cd objs-opt
@@ -425,25 +425,25 @@ export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 make
 make install
 
-```
+
 
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 ## IBAMR
 First, download the IBAMR code:
 
-```
+
 cd $HOME/sfw
 mkdir ibamr
 cd ibamr
 git clone https://github.com/IBAMR/IBAMR.git
-```
+
 
 Next, configure and compile a debugging build of IBAMR:
 (may need to add -std=gnu++11 to CXXFLAGS)
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-```
+
 cd $HOME/sfw/ibamr
 mkdir ibamr-objs-dbg
 cd ibamr-objs-dbg
@@ -469,7 +469,7 @@ export PETSC_DIR=$HOME/sfw/petsc/3.7.2
 
 make lib
 make examples
-```
+
 
 You may now compile and run the IBAMR examples, e.g.,
 
