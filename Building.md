@@ -815,6 +815,7 @@ Then, an optimized build:
 	    make install 
 
 **IBAMR**
+
 First, download the IBAMR code:
 
     cd $HOME/sfw
@@ -855,9 +856,11 @@ Next, configure and compile a debugging build of IBAMR:
 
 You may now compile and run the IBAMR examples, e.g.,
 
+
     cd $HOME/sfw/ibamr/ibamr-objs-debug/examples/IB/explicit/ex0
     make examples
     ./main2d input2d
+
 
 Next, configure and compile an optimized build of IBAMR:
 
