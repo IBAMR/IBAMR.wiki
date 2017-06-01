@@ -1,6 +1,6 @@
 # Building IBAMR
 
-These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. Instructions for [building IBAMR on Mac OS X systems](#mac) follow these. Minimal modifications should be required for similar operating systems.
+These instructions describe building and installing IBAMR and its required third-party libraries on a Linux system. Minimal modifications should be required for similar operating systems. Instructions for [building IBAMR on Mac OS X systems](#mac) follow these. 
 
 **Assumptions:**
 - All of the third-party libraries are to be installed in `$HOME/sfw/linux` except for PETSc, SAMRAI, and IBAMR.  These libraries will be installed in `$HOME/sfw/petsc`, `$HOME/sfw/samrai`, and `$HOME/sfw/ibamr`, respectively.  Minor modifications are required to install the libraries in different locations.
