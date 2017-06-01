@@ -148,22 +148,22 @@ If you will be using your system MPI, skip this step and wherever you see the pa
 If you do not have a system MPI installation available, we recommend using the most recent version of OpenMPI.
 After downloading the tarball from the OpenMPI website, you may do the following to build it.
 
-cd $HOME/sfw/linux
-tar xvfj path/to/openmpi-1.10.2.tar.bz2
+    cd $HOME/sfw/linux
+    tar xvfj path/to/openmpi-1.10.2.tar.bz2
 
-cd openmpi-1.10.2
-./configure \
-  CC=gcc \
-  CXX=g++ \
-  FC=gfortran \
-  F77=gfortran \
-  --prefix=$HOME/sfw/linux/openmpi/1.10.2 \
-  --disable-mpi-cxx-seek \
-  --disable-heterogeneous \
-  --enable-orterun-prefix-by-default
-make
-make check
-make install
+    cd openmpi-1.10.2
+    ./configure \
+      CC=gcc \
+      CXX=g++ \
+      FC=gfortran \
+      F77=gfortran \
+      --prefix=$HOME/sfw/linux/openmpi/1.10.2 \
+      --disable-mpi-cxx-seek \
+      --disable-heterogeneous \
+      --enable-orterun-prefix-by-default
+    make
+    make check
+    make install
 
 
 **NOTE:** It is also possible to have PETSc automatically download and install MPICH or OpenMPI.  If you do so, the MPI C/C++/Fortran compilers will be installed in `$PETSC_DIR/$PETSC_ARCH/bin`.
@@ -171,8 +171,8 @@ make install
 **NOTE:** You may wish to add the lines:
 
 
-export PATH=$HOME/sfw/linux/openmpi/1.10.2/bin:$PATH
-export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
+    export PATH=$HOME/sfw/linux/openmpi/1.10.2/bin:$PATH
+    export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
 
 
 to your `~/.bashrc` file.
@@ -222,32 +222,32 @@ Finally, configure and compile an optimized build of PETSc:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 
-export PETSC_DIR=$PWD
-export PETSC_ARCH=linux-opt
-./config/configure.py \
-  --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
-  --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
-  --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
-  --COPTFLAGS="-O3" \
-  --CXXOPTFLAGS="-O3" \
-  --FOPTFLAGS="-O3" \
-  --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
-  --with-default-arch=0 \
-  --PETSC_ARCH=$PETSC_ARCH \
-  --with-debugging=0 \
-  --with-c++-support \
-  --with-hypre=1 \
-  --download-hypre=1 \
-  --with-x=0
-make
-make test
+    export PETSC_DIR=$PWD
+    export PETSC_ARCH=linux-opt
+    ./config/configure.py \
+      --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+      --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+      --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+      --COPTFLAGS="-O3" \
+      --CXXOPTFLAGS="-O3" \
+      --FOPTFLAGS="-O3" \
+      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
+      --with-default-arch=0 \
+      --PETSC_ARCH=$PETSC_ARCH \
+      --with-debugging=0 \
+      --with-c++-support \
+      --with-hypre=1 \
+      --download-hypre=1 \
+      --with-x=0
+    make
+    make test
 
 
 *NOTE:* You may wish to add the lines:
 
 
-export PETSC_DIR=$HOME/sfw/petsc/3.7.2
-export PETSC_ARCH=linux-opt
+    export PETSC_DIR=$HOME/sfw/petsc/3.7.2
+    export PETSC_ARCH=linux-opt
 
 
 to your `~/.bashrc` file.
