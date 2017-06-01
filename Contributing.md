@@ -14,7 +14,7 @@ Welcome! Thanks for contributing. This document is meant to help you get started
 
 * [How to add a new class](#adding-a-new-class-to-an-existing-directory)
 
-* [How get a new directory to build](#how-get-a-new-directory-to-build)
+* [How get a new example to build](#how-get-a-new-example-to-build)
 
 * [Tests](#tests)
 
@@ -144,8 +144,8 @@ if LIBMESH_ENABLED
    ../src/utilities/MyGreatUtility.cpp
 ```
 
-### How get a new directory to build
-> TODO
+### How get a new example to build
+If you examine the `Makefile.am` in the root directory of the IBAMR source tree, you will find that the examples are currently built in a recursive fashion. As in, in the root directory, the invocation of `make examples` changes to the `examples/` directory and calls `make examples`, where, in turn, the Makefile.am shows that it descends into each example sub directory and calls `make examples`. Modify the `Makefile.am` of the immediate parent directory's `Makefile.am` to descend into your directory and run `make examples`. Examination of current examples' `Makefile.am` is the best guide.
 
 ## Tests
 Currently, the majority of the tests in the library are integration tests, specifically usage model tests, that ensure that example applications compile, run, and re-produce results within an acceptable error margin of analytic or past results.
