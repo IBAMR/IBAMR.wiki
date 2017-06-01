@@ -10,7 +10,7 @@ These instructions describe building and installing IBAMR and its required third
 
 ***
 
-## General notes
+## <a name="notes"></a>General notes
 
 - Many of the required libraries may already be available on your system, or could be installed using a package manager. It is generally possible to use system installations of serial libraries used by IBAMR (Boost, Eigen, HDF5, Silo, and muParser) when such installations are available.
 - A Fortran compiler (e.g., `gfortran`) is required to build IBAMR.
@@ -428,6 +428,7 @@ If you will be using libMesh, you **MUST** use an [external build of boost](http
 **NOTE** In the include folder, if there is a boost directory, change the name so IBAMR doesn't get confused
 
 ## IBAMR
+---
 First, download the IBAMR code:
 
 
@@ -526,6 +527,8 @@ These instructions describe building and installing IBAMR and its required third
 
  - You are using `bash` for your shell. Minor changes will be required for other shells such as `csh` or `tcsh` (e.g., replacing commands of the form `export NAME=value` with `setenv NAME value`).
 
+[General Notes](#notes)
+
 **NOTE:** IBAMR configure detects the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and hypre. IBAMR configure also attempts to use the BLAS and LAPACK libraries used by PETSc. When running IBAMR configure, users are not required to specify configuration flags for libraries provided by PETSc.
 
 The package manager [HomeBrew](https://brew.sh/) is used here to install several packages IBAMR depends on. After installing HomeBrew, to install necessary packages:
@@ -542,6 +545,31 @@ Note: You do not need to build your own versions of Boost, HDF5, Silo,  or MPICH
 It is also useful to install the `wget` command through HomeBrew:
 
     $ brew install wget
+
+## Third-party libraries
+
+_Jump to library of interest:_
+* [Boost](#boost)
+
+* [Eigen](#eigen)
+
+* [hdf5](#hdf5)
+
+* [Silo](#silo)
+
+* [muParser](#muparser)
+
+* [MPICH](#mpich)
+
+* [Hypre](#hypre)
+
+* [PETSc](#petsc)
+
+* [SAMRAI](#samrai)
+
+* [libMesh](#libmesh)
+
+* [IBAMR](#ibamr)
 
 **Setup**
 
@@ -814,7 +842,8 @@ Then, an optimized build:
 	    make
 	    make install 
 
-**IBAMR**
+## IBAMR
+---
 
 First, download the IBAMR code:
 
