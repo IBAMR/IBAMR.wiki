@@ -706,7 +706,6 @@ Next, configure and compile a debugging build of SAMRAI:
     --disable-opt \
     --enable-implicit-template-instantiation \
     --disable-deprecated
-    
     make
     make install
 
@@ -816,7 +815,6 @@ Then, an optimized build:
 	    --disable-pthreads \
 	    --disable-cppthreads \
 	    --disable-unique-ptr
-	    
 	    make
 	    make install 
 
@@ -833,8 +831,8 @@ Next, configure and compile a debugging build of IBAMR:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 
----
-cd $HOME/sfw/ibamr
+
+    cd $HOME/sfw/ibamr
     mkdir ibamr-objs-dbg
     cd ibamr-objs-dbg
     export BOOST_ROOT=/usr/local
@@ -856,21 +854,20 @@ cd $HOME/sfw/ibamr
     --enable-libmesh \
     --with-libmesh=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
     --with-libmesh-method=dbg
-    
     make lib
     make examples
----
+
 You may now compile and run the IBAMR examples, e.g.,
----
+
     cd $HOME/sfw/ibamr/ibamr-objs-debug/examples/IB/explicit/ex0
     make examples
     ./main2d input2d
----
+
 Next, configure and compile an optimized build of IBAMR:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
-cd $HOME/sfw/ibamr
+
+    cd $HOME/sfw/ibamr
     mkdir ibamr-objs-opt
     cd ibamr-objs-opt
     export PETSC_ARCH=sierra-opt
@@ -897,13 +894,13 @@ cd $HOME/sfw/ibamr
       --with-libmesh-method=opt
       make
       make check
----
+
 You may now compile and run the IBAMR examples with compiler optimizations enabled, e.g.,
----
+
     cd $HOME/sfw/ibamr/ibamr-objs-opt/examples/IB/explicit/ex0
     make examples
     ./main2d input2d 
----
+
 
 ***
 ## Getting help
