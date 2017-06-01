@@ -549,27 +549,27 @@ It will be useful to install the `wget` command through HomeBrew:
 ## Third-party libraries
 
 _Jump to library of interest:_
-* [Boost](#boost)
+* [Boost](#boost1)
 
-* [Eigen](#eigen)
+* [Eigen](#eigen1)
 
-* [hdf5](#hdf5)
+* [hdf5](#hdf51)
 
-* [Silo](#silo)
+* [Silo](#silo1)
 
-* [muParser](#muparser)
+* [muParser](#muparser1)
 
-* [MPICH](#mpich)
+* [MPICH](#mpich1)
 
-* [Hypre](#hypre)
+* [Hypre](#hypre1)
 
-* [PETSc](#petsc)
+* [PETSc](#petsc1)
 
-* [SAMRAI](#samrai)
+* [SAMRAI](#samrai1)
 
-* [libMesh](#libmesh)
+* [libMesh](#libmesh1)
 
-* [IBAMR](#ibamr)
+* [IBAMR](#ibamr1)
 
 **Setup**
 
@@ -578,44 +578,44 @@ _Jump to library of interest:_
     cd sfw
     mkdir sierra
 
-**[Boost](http://www.boost.org/)**
+### <a name="boost1"></a>[Boost](http://www.boost.org/)
 
 Currently, IBAMR requires Boost version greater than or equal to 1.57.
 
 This is available in `/usr/local` through HomeBrew.
 
-**[Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page)**
+### <a name="eigen1"></a>[Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page)
 
 Currently, IBAMR requires Eigen version greater than or equal to 3.2.1
 
 NOTE: Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR configure. It is also possible to use an external installation of Eigen with IBAMR. If you will be using libMesh, you must use an external Eigen.
 
-**[HDF5](https://support.hdfgroup.org/HDF5/)**
+### <a name="hdf51"></a>[HDF5](https://support.hdfgroup.org/HDF5/)
 
 We recommend using the latest available version of HDF5 (currently 1.8.16), but any version of HDF5 >= 1.8.7 is likely to work with IBAMR.
 
 This is available in `/usr/local` through HomeBrew.
 
-### [Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
+### <a name="silo1"></a>[Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
 
 (optional) We recommend using the latest available version of Silo (currently 4.10.2), but earlier versions of Silo are also likely to work with IBAMR.
 
 This is available in `/usr/local` through HomeBrew.
 
-### [muParser](http://beltoforion.de/article.php?a=muparser)
+### <a name="muparser1"></a>[muParser](http://beltoforion.de/article.php?a=muparser)
 
 NOTE: A patched version of muParser 2.2.3 is bundled with IBAMR and installed automatically by IBAMR `configure`. It is also possible to use an external installation of muParser with IBAMR.
 
-### [MPICH](https://www.mpich.org/)
+### <a name="mpich1"></a>[MPICH](https://www.mpich.org/)
 
 IBAMR requires that MPI be available but does not require the use of a specific MPI library. **We recommend using a system-provided MPI installation if available.** If you will be using your system MPI, wherever you see the path to the MPICH compilers specified, replace it with the path to your system's MPI compilers. 
 If you do not have a system MPI installation available, we recommend using MPICH. MPICH is available through HomeBrew in `/usr/local`. 
 
-### [Hypre](http://acts.nersc.gov/hypre/)
+### <a name="hypre1"></a>[Hypre](http://acts.nersc.gov/hypre/)
 
 IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install hypre.
 
-### [PETSc](http://www.mcs.anl.gov/petsc/)
+### <a name="petsc1"></a>[PETSc](http://www.mcs.anl.gov/petsc/)
 
 IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.7.2. These configure options direct PETSc to download and install hypre.
 
@@ -677,7 +677,7 @@ NOTE: You may wish to add the lines:
 
 to your `~/.bashrc` file.
 
-### [SAMRAI](https://computation.llnl.gov/projects/samrai)
+### <a name="samrai1"></a>[SAMRAI](https://computation.llnl.gov/projects/samrai)
 IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the use of SAMRAI 2.4.4.
 
 First, unpack SAMRAI:
@@ -772,7 +772,7 @@ Finally, configure and compile an optimized build of SAMRAI:
 
 
 
-### [libMesh](http://libmesh.github.io/)
+### <a name="libmesh1"></a>[libMesh](http://libmesh.github.io/)
 
 (optional)
 
@@ -842,7 +842,7 @@ Then, an optimized build:
 	    make
 	    make install 
 
-## IBAMR
+## <a name="ibamr1"></a>IBAMR
 ---
 
 First, download the IBAMR code:
