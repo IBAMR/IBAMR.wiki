@@ -464,6 +464,7 @@ The HDF5 package is defined in `$PETSC_DIR/config/BuildSystem/config/packages/hd
 ### Additional Resources
 
 Tutorials:
+
 [The python.org Python 2.7 tutorial](https://docs.python.org/2/tutorial/index.html)
 
 [Learn Python The Hard Way](https://learnpythonthehardway.org/book/)
