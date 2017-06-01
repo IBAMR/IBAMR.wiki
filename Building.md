@@ -532,27 +532,27 @@ These instructions describe building and installing IBAMR and its required third
 **NOTE:** IBAMR configure detects the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and hypre. IBAMR configure also attempts to use the BLAS and LAPACK libraries used by PETSc. When running IBAMR configure, users are not required to specify configuration flags for libraries provided by PETSc.
 
 The package manager [HomeBrew](https://brew.sh/) is used here to install several packages IBAMR depends on. After installing HomeBrew, to install necessary packages:
----
+
     $ brew tap homebrew/science
     $ brew install autoconf automake boost clang-format gawk gcc hdf5 libtool mpich silo
----
+
 You may also install these optional packages:
----
+
     $ brew install ccache cmake doxygen gnu-units
----
+
 Note: You do not need to build your own versions of Boost, HDF5, Silo,  or MPICH. All of these packages are installed, by default, in /usr/local. 
 
 It is also useful to install the `wget` command through HomeBrew:
----
+
     $ brew install wget
----
+
 **Setup**
----
+
     cd $HOME
     mkdir sfw
     cd sfw
     mkdir sierra
----
+
 **[Boost](http://www.boost.org/)**
 
 Currently, IBAMR requires Boost version greater than or equal to 1.57.
@@ -595,7 +595,7 @@ IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install h
 IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.7.2. These configure options direct PETSc to download and install hypre.
 
 First, unpack PETSc:
----
+
     cd $HOME/sfw
     mkdir petsc
     cd petsc
@@ -603,13 +603,13 @@ First, unpack PETSc:
     tar xvfz petsc-3.7.2.tar.gz
     mv petsc-3.7.2 3.7.2
     cd 3.7.2
----
+
 
 Next, configure and compile a debugging build of PETSc:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
-cd $HOME/sfw/petsc/3.7.2
+
+    cd $HOME/sfw/petsc/3.7.2
     export PETSC_DIR=$PWD
     export PETSC_ARCH=sierra-debug
     ./config/configure.py \
@@ -625,37 +625,38 @@ cd $HOME/sfw/petsc/3.7.2
 Finally, configure and compile an optimized build of PETSc:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-export PETSC_DIR=$PWD
+
+    export PETSC_DIR=$PWD
     export PETSC_ARCH=sierra-opt
     ./config/configure.py \
-	    --CC=/usr/local/bin/mpicc \
-	    --CXX=/usr/local/bin/mpicxx \
-	    --FC=/usr/local/bin/mpif90 \
-	    --COPTFLAGS="-O3" \
-	    --CXXOPTFLAGS="-O3" \
-	    --FOPTFLAGS="-O3" \
-	    --with-default-arch=0 \
-	    --PETSC_ARCH=$PETSC_ARCH \
-	    --with-debugging=0 \
-	    --with-c++-support \
-	    --with-hypre=1 \
-	    --download-hypre=1 \
-	    --with-x=0
-	make
-	make test
----
+	 --CC=/usr/local/bin/mpicc \
+	 --CXX=/usr/local/bin/mpicxx \
+	 --FC=/usr/local/bin/mpif90 \
+	 --COPTFLAGS="-O3" \
+	 --CXXOPTFLAGS="-O3" \
+	 --FOPTFLAGS="-O3" \
+	 --with-default-arch=0 \
+	 --PETSC_ARCH=$PETSC_ARCH \
+	 --with-debugging=0 \
+	 --with-c++-support \
+	 --with-hypre=1 \
+	 --download-hypre=1 \
+	 --with-x=0
+    make
+    make test
+
 NOTE: You may wish to add the lines:
----
+
     export PETSC_DIR=$HOME/sfw/petsc/3.7.2
     export PETSC_ARCH=sierra-opt
----
+
 to your `~/.bashrc` file.
 
 ### [SAMRAI](https://computation.llnl.gov/projects/samrai)
 IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the use of SAMRAI 2.4.4.
 
 First, unpack SAMRAI:
----
+
     cd $HOME/sfw
     mkdir samrai
     cd samrai
@@ -663,14 +664,14 @@ First, unpack SAMRAI:
     cd 2.4.4
     tar xvfz path/to/SAMRAI-v2.4.4.tar.gz
     mv SAMRAI SAMRAI-2.4.4
----
+
 Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
----
+
     cd SAMRAI-2.4.4
     ./source/scripts/includes --link
     gunzip -c path/to/SAMRAI-v2.4.4-patch-121212.gz | patch -p2
 
----
+
 This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file in SAMRAI-2.4.4's source directory located at '$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C'.
 
 ![enter image description here](https://lh3.googleusercontent.com/77CPCoMOUlhgN_zKunbiAYnU9aRy8ozJmKzbXfIQBMGHkUzU6RFaasUp5gyhw4IHmwdvNdo=s0 "Screen Shot 2017-05-28 at 5.00.03 PM.png")
@@ -678,7 +679,7 @@ This patch is currently not sufficient for Mac OS X systems. To fix this, commen
 Next, configure and compile a debugging build of SAMRAI:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
+
     cd $HOME/sfw/samrai/2.4.4
     mkdir objs-debug
     cd objs-debug
@@ -708,11 +709,11 @@ Next, configure and compile a debugging build of SAMRAI:
     
     make
     make install
----
+
 Finally, configure and compile an optimized build of SAMRAI:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
+
     cd $HOME/sfw/samrai/2.4.4
     mkdir objs-opt
     cd objs-opt
@@ -746,14 +747,14 @@ Finally, configure and compile an optimized build of SAMRAI:
 	make
 	make install
 
----
+
 
 ### [libMesh](http://libmesh.github.io/)
 
 (optional)
 
 IBAMR currently uses libMesh version 1.0.0. If you will be using libMesh, you MUST use an external build of boost for both IBAMR and libMesh.
----
+
  cd $HOME/sfw/sierra
     cd libmesh
     mkdir 1.0.0
@@ -761,40 +762,39 @@ IBAMR currently uses libMesh version 1.0.0. If you will be using libMesh, you MU
     wget https://github.com/libMesh/libmesh/releases/download/v1.0.0/libmesh-1.0.0.tar.gz
     tar xvfz libmesh-1.0.0.tar.gz
     mv libmesh-1.0.0 LIBMESH
----
+
 First, a debug build:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
-cd $HOME/sfw/sierra/1.0.0 
+
+    cd $HOME/sfw/sierra/1.0.0 
     mkdir objs-debug
     cd objs-debug
     export BOOST_ROOT=/usr/local
     ../LIBMESH/configure \
-	    --prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
-	    --with-methods=dbg \
-	    PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
-	    PETSC_ARCH=sierra-debug \
-	    CC=/usr/local/bin/mpicc \
-	    CXX=/usr/local/bin/mpicxx \
-	    FC=/usr/local/bin/mpif90 \
-	    F77=/usr/local/bin/mpif90 \
-	    --enable-triangle \
-	    --disable-cxx11 \
-	    --disable-openmp \
-	    --disable-perflog \
-	    --disable-strict-lgpl \
-	    --disable-pthreads \
-	    --disable-cppthreads \
-	    --disable-unique-ptr 
-	  
-	 make
-	 make install
----
+	--prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
+	--with-methods=dbg \
+	PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
+	PETSC_ARCH=sierra-debug \
+	CC=/usr/local/bin/mpicc \
+	CXX=/usr/local/bin/mpicxx \
+	FC=/usr/local/bin/mpif90 \
+	F77=/usr/local/bin/mpif90 \
+	--enable-triangle \
+	--disable-cxx11 \
+	--disable-openmp \
+	--disable-perflog \
+	--disable-strict-lgpl \
+	--disable-pthreads \
+	--disable-cppthreads \
+	--disable-unique-ptr 
+   make
+   make install
 
 Then, an optimized build:
+
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
----
+
     cd $HOME/sfw/sierra/libmesh/1.0.0
     mkdir objs-opt
     cd objs-opt
@@ -819,15 +819,15 @@ Then, an optimized build:
 	    
 	    make
 	    make install 
----
+
 **IBAMR**
 First, download the IBAMR code:
----
+
     cd $HOME/sfw
     mkdir ibamr
     cd ibamr
     git clone https://github.com/IBAMR/IBAMR.git
----
+
 
 Next, configure and compile a debugging build of IBAMR:
 
