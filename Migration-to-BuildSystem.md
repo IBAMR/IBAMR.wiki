@@ -26,13 +26,13 @@ The *very* basic idea (please feel free to correct if an error is found) is that
 
 A brief look at `$IBAMR_DIR/config/configure.py`:
 Within `configure.py` many methods are defined that are used internally. Scrolling past all of these, you see that when `configure.py` is run, only the method `configure()` is called:
-```
+```python
 # the first line is just python boilerplate, much like Java "main" method
 if __name__ == '__main__': 
   configure([])
 ```
 Looking in `configure()`:
-```
+```python
 def configure(configure_options):
 
 # ... skipping other checks ...
@@ -41,10 +41,12 @@ def configure(configure_options):
   configDir = os.path.abspath('config')
   if not os.path.isdir(configDir):
     raise RuntimeError('Run configure from $'+package.upper()+'_DIR, not '+os.path.abspath('.'))
-  bsDir     = os.path.join(configDir, 'BuildSystem') # os.path.join just makes a pretty looking path string out of the two arguments you give it --> i.e. this will create the string `$IBAMR_DIR/config/BuildSystem`
+# os.path.join just makes a pretty looking path string out of the two arguments you give it --> i.e. this will create the string `$IBAMR_DIR/config/BuildSystem`
+  bsDir     = os.path.join(configDir, 'BuildSystem') 
   
-  if not os.path.isdir(bsDir): # this directory does not exist though! BuildSystem is housed in PETSc
-    if not 'PETSC_DIR' in os.environ: # so it looks for it
+  if not os.path.isdir(bsDir): 
+  # this directory does not exist though! BuildSystem is housed in PETSc, so it looks for it there
+    if not 'PETSC_DIR' in os.environ:
       raise RuntimeError('Need to set PETSC_DIR in the environment')
 # ... skipping other version checks ...
     # here, we construct the path to the location of the BuildSystem module,
@@ -52,8 +54,10 @@ def configure(configure_options):
     bsDir   = os.path.join(os.environ['PETSC_DIR'], 'config', 'BuildSystem')
     if not os.path.isdir(bsDir):
       raise RuntimeError('Could not find BuildSystem')
-  sys.path.insert(0, bsDir) # this inserts the BuildSystem directory into the front of our $PATH, so all submodules of BuildSystem are available by name to import
-  sys.path.insert(0, configDir) # this inserts $IBAMR_DIR/config into the path as well, so the python module $IBAMR_DIR/config/IBAMR is available to import
+   # The next line inserts the BuildSystem directory into the front of our $PATH, so all submodules of BuildSystem are available by name to import
+  sys.path.insert(0, bsDir)
+  # The next line inserts $IBAMR_DIR/config into the path as well, so the python module $IBAMR_DIR/config/IBAMR is available to import
+  sys.path.insert(0, configDir) 
 ```
 
 With these two modules inserted into the system path, we gain access to all submodules of BuildSystem:
