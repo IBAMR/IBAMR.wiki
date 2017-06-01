@@ -524,7 +524,7 @@ make examples
 ```
 
 ***
-## <a name="mac"></a>Mac OS X Instructions
+## <a name="mac"></a>Mac OS X 
 
 These instructions describe building and installing IBAMR and its required third-party libraries on a Mac OS Sierra system.
 
@@ -702,9 +702,15 @@ Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://
     gunzip -c path/to/SAMRAI-v2.4.4-patch-121212.gz | patch -p2
 
 
-This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file in SAMRAI-2.4.4's source directory located at `$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C`.
+This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file located at `$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C` like so:
 
-![enter image description here](https://lh3.googleusercontent.com/77CPCoMOUlhgN_zKunbiAYnU9aRy8ozJmKzbXfIQBMGHkUzU6RFaasUp5gyhw4IHmwdvNdo=s0 "Screen Shot 2017-05-28 at 5.00.03 PM.png")
+    #if 0
+    //// SOME CODE /////
+    template class std::vector<double>;
+    template void std::vector<double>::insert<double*>(std::vector<double>::iterator, double *, double *);
+    template void std::vector<double>::insert<const double *>(std::vector<double>::iterator, const double *, const double 
+    *);
+    #endif
 
 Next, configure and compile a debugging build of SAMRAI:
 
