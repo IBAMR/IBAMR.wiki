@@ -527,9 +527,9 @@ These instructions describe building and installing IBAMR and its required third
 
  - You are using `bash` for your shell. Minor changes will be required for other shells such as `csh` or `tcsh` (e.g., replacing commands of the form `export NAME=value` with `setenv NAME value`).
 
-Before beginning, read these [general notes](#notes).
-
 **NOTE:** IBAMR configure detects the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and hypre. IBAMR configure also attempts to use the BLAS and LAPACK libraries used by PETSc. When running IBAMR configure, users are not required to specify configuration flags for libraries provided by PETSc.
+
+Before beginning, read these [general notes](#notes).
 
 The package manager [HomeBrew](https://brew.sh/) is used here to install several packages IBAMR depends on. After installing HomeBrew, to install necessary packages:
 
