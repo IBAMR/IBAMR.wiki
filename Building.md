@@ -259,15 +259,15 @@ IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the us
 
 First, unpack SAMRAI:
 
----
-cd $HOME/sfw
-mkdir samrai
-cd samrai
-mkdir 2.4.4
-cd 2.4.4
-tar xvfz SAMRAI-v2.4.4.tar.gz
-mv SAMRAI SAMRAI-2.4.4
----
+
+    cd $HOME/sfw
+    mkdir samrai
+    cd samrai
+    mkdir 2.4.4
+    cd 2.4.4
+    tar xvfz SAMRAI-v2.4.4.tar.gz
+    mv SAMRAI SAMRAI-2.4.4
+
 
 Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
 
