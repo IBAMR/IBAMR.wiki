@@ -189,13 +189,13 @@ These configure options direct PETSc to download and install [hypre](http://acts
 First, unpack PETSc:
 
 
-cd $HOME/sfw
-mkdir petsc
-cd petsc
-wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.7.2.tar.gz
-tar xvfz petsc-3.7.2.tar.gz
-mv petsc-3.7.2 3.7.2
-cd 3.7.2
+    cd $HOME/sfw
+    mkdir petsc
+    cd petsc
+    wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.7.2.tar.gz
+    tar xvfz petsc-3.7.2.tar.gz
+    mv petsc-3.7.2 3.7.2
+    cd 3.7.2
 
 Next, configure and compile a debugging build of PETSc:
 
@@ -203,18 +203,18 @@ Next, configure and compile a debugging build of PETSc:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 
-export PETSC_DIR=$PWD
-export PETSC_ARCH=linux-debug
-./config/configure.py \
-  --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
-  --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
-  --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
-  --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
-  --with-debugging=1 \
-  --with-c++-support \
-  --download-hypre=1
-make
-make test
+    export PETSC_DIR=$PWD
+    export PETSC_ARCH=linux-debug
+    ./config/configure.py \
+      --CC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
+      --CXX=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
+      --FC=$HOME/sfw/linux/openmpi/1.10.2/bin/mpif90 \
+      --LDFLAGS="-L$HOME/sfw/linux/openmpi/1.10.2/lib -Wl,-rpath,$HOME/sfw/linux/openmpi/1.10.2/lib" \
+      --with-debugging=1 \
+      --with-c++-support \
+      --download-hypre=1
+    make
+    make test
 
 
 Finally, configure and compile an optimized build of PETSc:
