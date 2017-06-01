@@ -148,7 +148,6 @@ If you will be using your system MPI, skip this step and wherever you see the pa
 If you do not have a system MPI installation available, we recommend using the most recent version of OpenMPI.
 After downloading the tarball from the OpenMPI website, you may do the following to build it.
 
-```
 cd $HOME/sfw/linux
 tar xvfj path/to/openmpi-1.10.2.tar.bz2
 
@@ -165,16 +164,16 @@ cd openmpi-1.10.2
 make
 make check
 make install
-```
+
 
 **NOTE:** It is also possible to have PETSc automatically download and install MPICH or OpenMPI.  If you do so, the MPI C/C++/Fortran compilers will be installed in `$PETSC_DIR/$PETSC_ARCH/bin`.
 
 **NOTE:** You may wish to add the lines:
 
-```
+
 export PATH=$HOME/sfw/linux/openmpi/1.10.2/bin:$PATH
 export MANPATH=$HOME/sfw/linux/openmpi/1.10.2/share/man:$MANPATH</code>
-```
+
 
 to your `~/.bashrc` file.
 
@@ -189,7 +188,7 @@ These configure options direct PETSc to download and install [hypre](http://acts
 
 First, unpack PETSc:
 
-```
+
 cd $HOME/sfw
 mkdir petsc
 cd petsc
@@ -197,13 +196,13 @@ wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.7.2.tar.gz
 tar xvfz petsc-3.7.2.tar.gz
 mv petsc-3.7.2 3.7.2
 cd 3.7.2
-```
+
 Next, configure and compile a debugging build of PETSc:
 
 *(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.)*
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-```
+
 export PETSC_DIR=$PWD
 export PETSC_ARCH=linux-debug
 ./config/configure.py \
@@ -216,13 +215,13 @@ export PETSC_ARCH=linux-debug
   --download-hypre=1
 make
 make test
-```
+
 
 Finally, configure and compile an optimized build of PETSc:
 *(Note that the `LDFLAGS` option is only necessary with OpenMPI, not MPICH or other MPI flavors.)*
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
-```
+
 export PETSC_DIR=$PWD
 export PETSC_ARCH=linux-opt
 ./config/configure.py \
@@ -242,14 +241,14 @@ export PETSC_ARCH=linux-opt
   --with-x=0
 make
 make test
-```
+
 
 *NOTE:* You may wish to add the lines:
 
-```
+
 export PETSC_DIR=$HOME/sfw/petsc/3.7.2
 export PETSC_ARCH=linux-opt
-```
+
 
 to your `~/.bashrc` file.
 
@@ -260,7 +259,7 @@ IBAMR requires a specific version of SAMRAI. At this time, IBAMR requires the us
 
 First, unpack SAMRAI:
 
-```
+
 cd $HOME/sfw
 mkdir samrai
 cd samrai
@@ -268,7 +267,7 @@ mkdir 2.4.4
 cd 2.4.4
 tar xvfz SAMRAI-v2.4.4.tar.gz
 mv SAMRAI SAMRAI-2.4.4
-```
+
 
 Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://github.com/IBAMR/IBAMR/releases/download/v0.1-rc1/SAMRAI-v2.4.4-patch-121212.gz):
 
