@@ -2,8 +2,8 @@
 
 ### Contents:
 * [Getting started](#getting-started)
-* [Current known issues](#current-known-issues)
 * [Example invocation](#example-invocation)
+* [Current known issues](#current-known-issues)
 * [How BuildSystem builds dependencies](#how-buildsystem-builds-dependencies)
 * [Hypre](#hypre)
 * [SAMRAI](#samrai)
@@ -127,6 +127,7 @@ make
 
 ### Current Known Issues
 * Building with Hypre may or may not currently be broken
+* Building boost is hit or miss on Jenkins for unidentified reasons (possibly unpacking tarball)
 * Possibly insufficient checks for valid configuration
 	*  For individual packages this should be done in packages in the setupDependencies method. Possibly must be done in $IBAMR_DIR/config/configure.py (??)
 * When example are built, it is difficult to associate them with their given input files as they are installed all in the same directory
