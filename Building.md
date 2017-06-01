@@ -540,7 +540,7 @@ You may also install these optional packages:
 
     $ brew install ccache cmake doxygen gnu-units
 
-Note: You do not need to build your own versions of Boost, HDF5, Silo,  or MPICH. All of these packages are installed, by default, in /usr/local. 
+**Note:** You do not need to build your own versions of Boost, HDF5, Silo,  or MPICH. All of these packages are now installed, by default, in /usr/local. 
 
 It will be useful to install the `wget` command through HomeBrew:
 
