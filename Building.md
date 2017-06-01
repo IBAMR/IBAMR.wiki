@@ -527,7 +527,7 @@ These instructions describe building and installing IBAMR and its required third
 
  - You are using `bash` for your shell. Minor changes will be required for other shells such as `csh` or `tcsh` (e.g., replacing commands of the form `export NAME=value` with `setenv NAME value`).
 
-[General Notes](#notes)
+## [General Notes](#notes)
 
 **NOTE:** IBAMR configure detects the presence of required third-party libraries provided by PETSc. Currently, these include HDF5 and hypre. IBAMR configure also attempts to use the BLAS and LAPACK libraries used by PETSc. When running IBAMR configure, users are not required to specify configuration flags for libraries provided by PETSc.
 
@@ -542,7 +542,7 @@ You may also install these optional packages:
 
 Note: You do not need to build your own versions of Boost, HDF5, Silo,  or MPICH. All of these packages are installed, by default, in /usr/local. 
 
-It is also useful to install the `wget` command through HomeBrew:
+It will be useful to install the `wget` command through HomeBrew:
 
     $ brew install wget
 
