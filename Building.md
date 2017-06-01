@@ -704,14 +704,16 @@ Next, patch SAMRAI using the patch file [SAMRAI-v2.4.4-patch-121212.gz](https://
 
 This patch is currently not sufficient for Mac OS X systems. To fix this, comment out the `stl-FundamentalTypes.C` file located at `$HOME/sfw/samrai/2.4.4/SAMRAI-2.4.4/source/toolbox/templates/special/stl-FundamentalTypes.C` like so:
 ```c
-#filename: stl-FundamentalTypes.C
-    #if 0
+// filename: stl-FundamentalTypes.C
+   
+ #if 0
     //// SOME CODE /////
     template class std::vector<double>;
     template void std::vector<double>::insert<double*>(std::vector<double>::iterator, double *, double *);
     template void std::vector<double>::insert<const double *>(std::vector<double>::iterator, const double *, const double 
     *);
-    #endif
+#endif
+
 ```
 
 Next, configure and compile a debugging build of SAMRAI:
