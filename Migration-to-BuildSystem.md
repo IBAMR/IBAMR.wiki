@@ -154,7 +154,7 @@ make
 * There needs to be clear documentation for how to use and modify the new makefiles, i.e. how the library, examples, and tests are built
 
 ### How BuildSystem builds dependencies
-Discussion of how packages are built can be found in`[$PETSC_DIR/config/BuildSystem/config/package.py` just before the definition of `class GNUPackage(Package)`](https://bitbucket.org/petsc/petsc/src/fa0ef12f0beb1c7ccc82b23065e30ef8575e0465/config/BuildSystem/config/package.py?at=knepley%2Fibamr&fileviewer=file-view-default#package.py-937)
+Discussion of how packages are built can be found in [`$PETSC_DIR/config/BuildSystem/config/package.py` just before the definition of `class GNUPackage(Package)`](https://bitbucket.org/petsc/petsc/src/fa0ef12f0beb1c7ccc82b23065e30ef8575e0465/config/BuildSystem/config/package.py?at=knepley%2Fibamr&fileviewer=file-view-default#package.py-937)
 
 ```python
 '''
