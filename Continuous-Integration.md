@@ -119,21 +119,6 @@ LLVMsfw/
 │   └── 2.4.4
 └── tarballs
 sfw/
-├── deleeke-petsc
-│   ├── bin
-│   ├── config
-│   ├── include
-│   ├── interfaces
-│   ├── lib
-│   ├── share
-│   ├── src
-│   ├── systems
-│   └── tutorials
-├── experiment
-│   ├── cpp
-│   ├── CPPtest
-│   ├── IBAMR
-│   └── ibamr-objs-dbg
 ├── ibamr
 │   ├── IBAMR
 │   └── ibamr-objs-dbg
