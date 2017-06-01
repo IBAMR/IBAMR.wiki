@@ -15,6 +15,7 @@
 * [HDF5](#hdf5)
 * [Building IBAMR](#building-ibamr)
 * [Building external applications that depend on IBAMR](#how-to-build-external-applications)
+* [Additional resources for those new to python](#additional-resources)
 
 ### Getting started
 
@@ -459,3 +460,13 @@ The HDF5 package is defined in `$PETSC_DIR/config/BuildSystem/config/packages/hd
 
 ### How To Build External Applications
 >#TODO
+
+### Additional Resources
+
+Tutorials:
+[The python.org Python 2.7 tutorial](https://docs.python.org/2/tutorial/index.html)
+
+[Learn Python The Hard Way](https://learnpythonthehardway.org/book/)
+
+Especially useful documentation:
+[The `os` module docs](https://docs.python.org/2/library/os.html?highlight=os#module-os)
