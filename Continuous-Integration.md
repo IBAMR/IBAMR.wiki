@@ -13,6 +13,7 @@ This document's purpose is to serve as a starting point for IBAMR developers who
 * [Future Goals](#future-goals)
 * [File Permissions](#file-permissions)
 * [Additional resources for working with remote server](#additional-resources-for-working-with-remote-server)
+* [Creating and maintaining test environments](#creating-and-maintaining-test-environments)
 * [Execute tests](#execute-tests)
 * [Generate test reports from unit tests](#generate-test-reports)
 * [Email options](#email-options)
@@ -87,6 +88,74 @@ Then, in that file, type:
 Host     name_you_decide
 HostName hostname.unc.edu # replace this with real domain
 User     your_onyen
+```
+
+## Creating and Maintaining Test Environments
+The current system for the Jenkins jobs to build IBAMR in different "environments" is rather rudimentary. Possible improvements are myriad, and include the [use of containers](#use-containerization-to-isolate-job-environments).
+
+Currently, the way this is done is by building all dependencies with a certain set of compilers and flags in the exact same tree structure, just with a different root. So in the Jenkins job, the build script can set ```export HOME=/srv/sfw``` to use the libraries built with the GNU compilers, or ```export HOME=/srv/LLVM_sfw``` to use the libraries built with the LLVM (clang/clang++) compilers. 
+
+See below for how the two different "environments" are mirrors of eachother:
+
+```
+LLVMsfw/
+├── ibamr
+│   ├── IBAMR
+│   └── ibamr-objs-dbg
+├── linux
+│   ├── boost
+│   ├── googletest
+│   ├── gsl
+│   ├── hdf5
+│   ├── libmesh
+│   ├── openmpi
+│   ├── silo
+│   └── zlib
+├── petsc
+│   ├── 3.6.3
+│   ├── 3.7.2
+│   └── petsc-master
+├── samrai
+│   └── 2.4.4
+└── tarballs
+sfw/
+├── deleeke-petsc
+│   ├── bin
+│   ├── config
+│   ├── include
+│   ├── interfaces
+│   ├── lib
+│   ├── share
+│   ├── src
+│   ├── systems
+│   └── tutorials
+├── experiment
+│   ├── cpp
+│   ├── CPPtest
+│   ├── IBAMR
+│   └── ibamr-objs-dbg
+├── ibamr
+│   ├── IBAMR
+│   └── ibamr-objs-dbg
+├── linux
+│   ├── blitz
+│   ├── boost
+│   ├── eigen
+│   ├── googletest
+│   ├── gsl
+│   ├── hdf5
+│   ├── libmesh
+│   ├── openmpi
+│   ├── silo
+│   └── zlib
+├── petsc
+│   ├── 3.6.3
+│   ├── 3.7.2
+│   └── petsc-master
+├── samrai
+│   └── 2.4.4
+└── tarballs
+
 ```
 
 ## Execute Tests
