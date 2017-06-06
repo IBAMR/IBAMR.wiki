@@ -622,24 +622,23 @@ IBAMR requires Hypre verion 2.10b or later. We recommend you let PETSc install h
 
 ### <a name="petsc1"></a>[PETSc](http://www.mcs.anl.gov/petsc/)
 
-IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.7.2. These configure options direct PETSc to download and install hypre.
+IBAMR requires the use of specific versions of PETSc. These instructions are for PETSc 3.7.6. These configure options direct PETSc to download and install hypre.
 
 First, unpack PETSc:
 
     cd $HOME/sfw
     mkdir petsc
     cd petsc
-    wget http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-3.7.2.tar.gz
-    tar xvfz petsc-3.7.2.tar.gz
-    mv petsc-3.7.2 3.7.2
-    cd 3.7.2
+    tar xvfz petsc-3.7.6.tar.gz
+    mv petsc-3.7.6 3.7.6
+    cd 3.7.6
 
 
 Next, configure and compile a debugging build of PETSc:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 
-    cd $HOME/sfw/petsc/3.7.2
+    cd $HOME/sfw/petsc/3.7.6
     export PETSC_DIR=$PWD
     export PETSC_ARCH=sierra-debug
     ./config/configure.py \
@@ -677,7 +676,7 @@ Finally, configure and compile an optimized build of PETSc:
 
 NOTE: You may wish to add the lines:
 
-    export PETSC_DIR=$HOME/sfw/petsc/3.7.2
+    export PETSC_DIR=$HOME/sfw/petsc/3.7.6
     export PETSC_ARCH=sierra-opt
 
 to your `~/.bashrc` file.
@@ -812,7 +811,7 @@ First, a debug build:
     ../LIBMESH/configure \
 	--prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
 	--with-methods=dbg \
-	PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
+	PETSC_DIR=$HOME/sfw/petsc/3.7.6 \
 	PETSC_ARCH=sierra-debug \
 	CC=/usr/local/bin/mpicc \
 	CXX=/usr/local/bin/mpicxx \
@@ -840,7 +839,7 @@ Then, an optimized build:
     ../LIBMESH/configure \
 	    --prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-opt \
 	    --with-methods=opt \
-	    PETSC_DIR=$HOME/sfw/petsc/3.7.2 \
+	    PETSC_DIR=$HOME/sfw/petsc/3.7.6 \
 	    PETSC_ARCH=sierra-opt \
 	    CC=/usr/local/bin/mpicc \
 	    CXX=/usr/local/bin/mpicxx \
@@ -878,7 +877,7 @@ Next, configure and compile a debugging build of IBAMR:
     cd ibamr-objs-dbg
     export BOOST_ROOT=/usr/local
     export PETSC_ARCH=sierra-debug
-    export PETSC_DIR=$HOME/sfw/petsc/3.7.2
+    export PETSC_DIR=$HOME/sfw/petsc/3.7.6
     ../IBAMR/configure \
     CFLAGS="-g -O1 -Wall" \
     CXXFLAGS="-g -O1 -Wall" \
@@ -914,7 +913,7 @@ Next, configure and compile an optimized build of IBAMR:
     mkdir ibamr-objs-opt
     cd ibamr-objs-opt
     export PETSC_ARCH=sierra-opt
-    export PETSC_DIR=$HOME/sfw/petsc/3.7.2
+    export PETSC_DIR=$HOME/sfw/petsc/3.7.6
     ../IBAMR/configure \
       CC=/usr/local/bin/mpicc \
       CXX=/usr/local/bin/mpicxx \
