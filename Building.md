@@ -883,7 +883,7 @@ Next, configure and compile a debugging build of IBAMR:
     CFLAGS="-g -O1 -Wall" \
     CXXFLAGS="-g -O1 -Wall" \
     FCFLAGS="-g -O1 -Wall" \
-    CC=/usr/local/bin/mpicc
+    CC=/usr/local/bin/mpicc \
     CXX=/usr/local/bin/mpicxx \
     FC=/usr/local/bin/mpif90 \
     CPPFLAGS="-DOMPI_SKIP_MPICXX" \
