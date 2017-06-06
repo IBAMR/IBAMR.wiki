@@ -648,7 +648,7 @@ Next, configure and compile a debugging build of PETSc:
 	    --FC=/usr/local/bin/mpif90 \
 	    --with-debugging=1 \
 	    --with-c++-support \
-	    --download-hypre=1 \
+	    --download-hypre=1 
 	make
 	make test
 
