@@ -806,7 +806,7 @@ First, a debug build:
 
 *(Note that if you are using your system MPI, you must modify the following to reflect the correct path to your MPI compilers)*
 
-    cd $HOME/sfw/sierra/1.0.0 
+    cd $HOME/sfw/sierra/libmesh/1.0.0 
     mkdir objs-debug
     cd objs-debug
     export BOOST_ROOT=/usr/local
