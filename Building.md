@@ -361,6 +361,7 @@ If you will be using libMesh, you **MUST** use an [external build of boost](http
 
 
     cd $HOME/sfw/linux
+    mkdir libmesh
     cd libmesh
     mkdir 1.0.0
     cd 1.0.0 
@@ -793,6 +794,7 @@ Finally, configure and compile an optimized build of SAMRAI:
 IBAMR currently uses libMesh version 1.0.0. If you will be using libMesh, you MUST use an external build of boost for both IBAMR and libMesh.
 
     cd $HOME/sfw/sierra
+    mkdir libmesh
     cd libmesh
     mkdir 1.0.0
     cd 1.0.0 
