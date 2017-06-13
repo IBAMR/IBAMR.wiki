@@ -588,7 +588,7 @@ _Jump to library of interest:_
 
 Currently, IBAMR requires Boost version greater than or equal to 1.57.
 
-This is available in `/usr/local` through HomeBrew.
+This is available in `/usr/local/Cellar` through HomeBrew.
 
 ### <a name="eigen1"></a>[Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page)
 
