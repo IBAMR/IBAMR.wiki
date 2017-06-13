@@ -598,15 +598,15 @@ NOTE: Eigen 3.2.1 is bundled with IBAMR and is built automatically by IBAMR conf
 
 ### <a name="hdf51"></a>[HDF5](https://support.hdfgroup.org/HDF5/)
 
-We recommend using the latest available version of HDF5 (currently 1.8.16), but any version of HDF5 >= 1.8.7 is likely to work with IBAMR.
+We recommend using the latest available version of HDF5 (currently 1.10.1), but any version of HDF5 >= 1.8.7 is likely to work with IBAMR.
 
-This is available in `/usr/local` through HomeBrew.
+This is available in `/usr/local/Cellar` through HomeBrew.
 
 ### <a name="silo1"></a>[Silo](https://wci.llnl.gov/simulation/computer-codes/silo)
 
 (optional) We recommend using the latest available version of Silo (currently 4.10.2), but earlier versions of Silo are also likely to work with IBAMR.
 
-This is available in `/usr/local` through HomeBrew.
+This is available in `/usr/local/Cellar` through HomeBrew.
 
 ### <a name="muparser1"></a>[muParser](http://beltoforion.de/article.php?a=muparser)
 
@@ -643,9 +643,9 @@ Next, configure and compile a debugging build of PETSc:
     export PETSC_DIR=$PWD
     export PETSC_ARCH=sierra-debug
     ./config/configure.py \
-	    --CC=/usr/local/bin/mpicc \
-	    --CXX=/usr/local/bin/mpicxx \
-	    --FC=/usr/local/bin/mpif90 \
+	    --CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+	    --CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+	    --FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
 	    --with-debugging=1 \
 	    --with-c++-support \
 	    --download-hypre=1 
@@ -659,9 +659,9 @@ Finally, configure and compile an optimized build of PETSc:
     export PETSC_DIR=$PWD
     export PETSC_ARCH=sierra-opt
     ./config/configure.py \
-	 --CC=/usr/local/bin/mpicc \
-	 --CXX=/usr/local/bin/mpicxx \
-	 --FC=/usr/local/bin/mpif90 \
+	 --CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+	 --CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+	 --FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
 	 --COPTFLAGS="-O3" \
 	 --CXXOPTFLAGS="-O3" \
 	 --FOPTFLAGS="-O3" \
@@ -729,8 +729,8 @@ Next, configure and compile a debugging build of SAMRAI:
     --with-CC=gcc \
     --with-CXX=g++ \
     --with-F77=gfortran \
-    --with-MPICC=/usr/local/bin/mpicc \
-    --with-hdf5=/usr/local \
+    --with-MPICC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+    --with-hdf5=/usr/local/Cellar/hdf5/1.10.1 \
     --without-hypre \
     --without-silo \
     --without-blaslapack \
@@ -765,8 +765,8 @@ Finally, configure and compile an optimized build of SAMRAI:
 	--with-CC=gcc \
 	--with-CXX=g++ \
 	--with-F77=gfortran \
-	--with-MPICC=/usr/local/bin/mpicc \
-	--with-hdf5=/usr/local \
+	--with-MPICC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+	--with-hdf5=/usr/local/Cellar/hdf5/1.10.1 \
 	--without-hypre \
 	--without-silo \
 	--without-blaslapack \
@@ -809,16 +809,16 @@ First, a debug build:
     cd $HOME/sfw/sierra/libmesh/1.0.0 
     mkdir objs-debug
     cd objs-debug
-    export BOOST_ROOT=/usr/local
+    export BOOST_ROOT=/usr/local/Cellar/boost/1.64.0
     ../LIBMESH/configure \
 	--prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
 	--with-methods=dbg \
 	PETSC_DIR=$HOME/sfw/petsc/3.7.6 \
 	PETSC_ARCH=sierra-debug \
-	CC=/usr/local/bin/mpicc \
-	CXX=/usr/local/bin/mpicxx \
-	FC=/usr/local/bin/mpif90 \
-	F77=/usr/local/bin/mpif90 \
+	CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+	CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+	FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
+	F77=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
 	--enable-triangle \
 	--disable-cxx11 \
 	--disable-openmp \
@@ -837,16 +837,16 @@ Then, an optimized build:
     cd $HOME/sfw/sierra/libmesh/1.0.0
     mkdir objs-opt
     cd objs-opt
-    export BOOST_ROOT=/usr/local
+    export BOOST_ROOT=/usr/local/Cellar/boost/1.64.0
     ../LIBMESH/configure \
 	    --prefix=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-opt \
 	    --with-methods=opt \
 	    PETSC_DIR=$HOME/sfw/petsc/3.7.6 \
 	    PETSC_ARCH=sierra-opt \
-	    CC=/usr/local/bin/mpicc \
-	    CXX=/usr/local/bin/mpicxx \
-	    FC=/usr/local/bin/mpif90 \
-	    F77=/usr/local/bin/mpif90 \
+	    CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+	    CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+	    FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
+	    F77=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
 	    --enable-triangle \
 	    --disable-cxx11 \
 	    --disable-openmp \
@@ -877,22 +877,22 @@ Next, configure and compile a debugging build of IBAMR:
     cd $HOME/sfw/ibamr
     mkdir ibamr-objs-dbg
     cd ibamr-objs-dbg
-    export BOOST_ROOT=/usr/local
+    export BOOST_ROOT=/usr/local/Cellar/boost/1.64.0
     export PETSC_ARCH=sierra-debug
     export PETSC_DIR=$HOME/sfw/petsc/3.7.6
     ../IBAMR/configure \
     CFLAGS="-g -O1 -Wall" \
     CXXFLAGS="-g -O1 -Wall" \
     FCFLAGS="-g -O1 -Wall" \
-    CC=/usr/local/bin/mpicc \
-    CXX=/usr/local/bin/mpicxx \
-    FC=/usr/local/bin/mpif90 \
+    CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+    CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+    FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
     CPPFLAGS="-DOMPI_SKIP_MPICXX" \
     --with-hypre=$PETSC_DIR/$PETSC_ARCH \
     --with-samrai=$HOME/sfw/samrai/2.4.4/sierra-g++-debug \
-    --with-hdf5=/usr/local \
-    --with-silo=/usr/local \
-    --with-boost=/usr/local \
+    --with-hdf5=/usr/local/Cellar/hdf5/1.10.1 \
+    --with-silo=/usr/local/Cellar/silo/4.10.2 \
+    --with-boost=/usr/local/Cellar/boost/1.64.0 \
     --enable-libmesh \
     --with-libmesh=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-debug \
     --with-libmesh-method=dbg
@@ -917,12 +917,12 @@ Next, configure and compile an optimized build of IBAMR:
     export PETSC_ARCH=sierra-opt
     export PETSC_DIR=$HOME/sfw/petsc/3.7.6
     ../IBAMR/configure \
-      CC=/usr/local/bin/mpicc \
-      CXX=/usr/local/bin/mpicxx \
-      F77=/usr/local/bin/mpif90 \
-      FC=/usr/local/bin/mpif90 \
-      MPICC=/usr/local/bin/mpicc \
-      MPICXX=/usr/local/bin/mpicxx \
+      CC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+      CXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
+      F77=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
+      FC=/usr/local/Cellar/mpich/3.2_3/bin/mpif90 \
+      MPICC=/usr/local/Cellar/mpich/3.2_3/bin/mpicc \
+      MPICXX=/usr/local/Cellar/mpich/3.2_3/bin/mpicxx \
       CFLAGS="-O3 -Wall" \
       CXXFLAGS="-O3 -Wall -std=gnu++11" \
       FFLAGS="-O3 -Wall" \
@@ -930,9 +930,9 @@ Next, configure and compile an optimized build of IBAMR:
       CPPFLAGS="-DOMPI_SKIP_MPICXX" \
       --with-hypre=$PETSC_DIR/$PETSC_ARCH \
       --with-samrai=$HOME/sfw/samrai/2.4.4/sierra-g++-opt \
-      --with-hdf5=/usr/local \
-      --with-silo=/usr/local \
-      --with-boost=/usr/local \
+      --with-hdf5=/usr/local/Cellar/hdf5/1.10.1 \
+      --with-silo=/usr/local/Cellar/silo/4.10.2 \
+      --with-boost=/usr/local/Cellar/boost/1.64.0 \
       --enable-libmesh \
       --with-libmesh=$HOME/sfw/sierra/libmesh/1.0.0/1.0.0-opt \
       --with-libmesh-method=opt
