@@ -72,7 +72,7 @@ Currently, IBAMR requires Boost version greater than or equal to 1.57
 cd $HOME/sfw/linux
 mkdir boost
 cd boost
-tar xvfz path/to/boost_1_60_0.tar.gz
+tar xvzf path/to/boost_1_60_0.tar.gz
 mv boost_1_60_0 1.6.0
 export BOOST_ROOT=$HOME/sfw/linux/boost/1.6.0
 mkdir $BOOST_ROOT/include
