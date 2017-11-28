@@ -139,7 +139,8 @@ git checkout knepley/feature-petsc-configure-make
  --download-silo \
  --download-eigen \
  --download-boost \
- --download-libmesh
+ --download-libmesh \
+ --with-libmesh-method=dbg
 make
 ```
 
