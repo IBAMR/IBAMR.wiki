@@ -8,7 +8,7 @@ This documentation is intended to provide information on editing the Docs page o
 
 ## Updating Doxygen Documentation
 
-Currently all Doxygen generated documentation is stored in the **gh-pages** branch of the main ibamr repository. To view this documentation externally, click [here](http://ibamr.github.io/IBAMR/ibamr/html/). It is displayed on ibamr.github.io using an html iframe that is linked to that url. To update this documentation, simply run the doxygen program again and update the **gh-pages** branch of the main IBAMR repository. The iframe on ibamr.github.io will automatically be updated.
+Currently all Doxygen generated documentation is stored in the **gh-pages** branch of the main IBAMR repository. To view this documentation externally, click [here](http://ibamr.github.io/IBAMR/ibamr/html/). It is displayed on ibamr.github.io using an html iframe that is linked to that url. To update this documentation, simply run the doxygen program again and update the **gh-pages** branch of the main IBAMR repository. The iframe on ibamr.github.io will automatically be updated.
 
 ## Adding a New Page of Documentation
 To add a new page of documentation, you must create an html file in the **_includes** folder in the ibamr.github.io repository. This is difficult to do directly, because we want to maintain the stylistic elements the Jekyll theme provides. Instead, first create a markdown file in the ibamr.github.io repository. At the beginning of the file add 
