@@ -97,8 +97,7 @@ cd $HOME/sfw/linux
 mkdir hdf5
 cd hdf5
 tar xvjf path/to/hdf5-1.8.16.gz.bz2
-mv hdf5-1.8.16 1.8.16
-cd 1.8.16
+cd hdf5-1.8.16
 ./configure \
   CC=gcc \
   CXX=g++ \
