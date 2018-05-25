@@ -43,6 +43,8 @@ _Jump to library of interest:_
 
 * [muParser](#muparser)
 
+* [OpenMPI](#openmpi)
+
 * [Hypre](#hypre)
 
 * [PETSc](#petsc)
@@ -393,8 +395,7 @@ If you will be using libMesh, you **MUST** use an [external build of boost](http
       --disable-perflog \
       --disable-strict-lgpl \
       --disable-pthreads \
-      --disable-cppthreads \
-      --disable-unique-ptr
+      --disable-cppthreads 
     make
     make install
 
@@ -424,8 +425,7 @@ If you will be using libMesh, you **MUST** use an [external build of boost](http
       --disable-perflog \
       --disable-strict-lgpl \
       --disable-pthreads \
-      --disable-cppthreads \
-      --disable-unique-ptr 
+      --disable-cppthreads  
     make
     make install
 
