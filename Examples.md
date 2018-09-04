@@ -66,7 +66,8 @@ Then, it is necessary to create a [Makefile](https://github.com/IBAMR/IBAMR/wiki
 
 Since `example.cpp` does not have a main method due to how it is invoked in the library, you must
 
-1) Re-name the method named `bool run_example` to `int main and discard arugments other than `argc` and `argv`
+1) Re-name the method named `bool run_example` to `int
+ main` and discard arugments other than `argc` and `argv`
 ```diff
   *                                                                             *
   *******************************************************************************/
