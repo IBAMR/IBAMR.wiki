@@ -28,7 +28,7 @@ For general information about the IB method, see http://math.nyu.edu/faculty/pes
 Getting Started
 ---------------
 
-IBAMR requires a number of [third-party libraries](ThirdPartyLibraries).  [Sample build instructions are provided](Building) for a typical Linux installation.
+IBAMR requires a number of [third-party libraries](ThirdPartyLibraries).  [Sample build instructions are provided](https://ibamr.github.io/building) for a typical Linux installation and macOS. We offer experimental support the use of Windows 10 through the Windows Subsystem for Linux (WSL); refer to the Linux directions in that case.
 
 Documentation
 -------------
