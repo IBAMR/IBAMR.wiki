@@ -33,7 +33,7 @@ IBAMR requires a number of [third-party libraries](ThirdPartyLibraries).  [Sampl
 Documentation
 -------------
 
-Source code documentation [for IBAMR is available on-line](https://ibamr.github.io/docs). File format documentation [is also available on-line](http://ibamr.github.io/IBAMR/ibamr/html/class_i_b_a_m_r_1_1_i_b_standard_initializer.html#details).
+Source code documentation [for IBAMR is available on-line](https://ibamr.github.io/docs).
 
 Support
 -------
