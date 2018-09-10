@@ -1,8 +1,6 @@
 # How to Contribute
 Welcome! Thanks for contributing. This document is meant to help you get started -- not keep you from it. If you have any questions or if you find an error - email the developer mailing list and let us know!
 
-> Note: This document is a work in progress, please direct any unanswered questions to the mailing list
-
 ## Contents
 * [Developer mailing list](#developer-mailing-list)
 
