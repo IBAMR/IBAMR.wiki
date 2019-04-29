@@ -7,6 +7,20 @@ IBAMR previously used gtest to run some of the example programs as tests. This a
 
 The test runner requires `numdiff` and python 3.5 or newer to run.
 
+## Design goals
+
+The goal of the test suite is to design a system that lets IBAMR developers
+easily write unit tests for small pieces of functionality. The tests should be
+compiled by the build system like other example programs. The test runner should
+be completely separate from the build system and should be able to run tests in
+parallel and, when requested, use multiple MPI processes for each test.
+
+Furthermore: by decoupling the test runner from the build system we accomplished the following:
+1. one can easily run tests in parallel
+2. tests that fail to run are marked as such instead of producing no output
+3. we can launch tests with `mpiexec` to test IBAMR's parallel capabilities
+4. one executable can easily correspond to multiple tests. For example: `tests/IBFE/interpolate_velocity_01.cpp` corresponds to eight distinct tests (four serial and four parallel).
+
 ## Writing a new test
 
 ### What files constitute a test
