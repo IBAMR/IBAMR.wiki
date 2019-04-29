@@ -1,337 +1,162 @@
 
-# IBAMR tests 
+# Writing IBAMR tests
 
-## _Contents_
+## Overview
 
-* [Dependencies](#dependencies)
+IBAMR previously used gtest to run some of the example programs as tests. This approach has been superceded by one based on our own dedicated test runner (`attest`).
 
-* [How to run the tests](#how-to-run-the-tests)
+The test runner requires `numdiff` and python 3.5 or newer to run.
 
-* [How run one test in particular](#running-individual-tests)
+## Writing a new test
 
-* [How to interpret results](#interpreting-results)
+### What files constitute a test
 
-* [How to create new tests](#creating-new-test-applications)
+A new test consists of three files:
+1. an input file (i.e., what all the example programs use) that will be read by `AppInitializer`
+2. a source file that will be compiled into an executable. Multiple tests may use the same executable.
+3. an output file. This has the same base name as the input file but ends in `.output` instead of `.input`.
 
-* [Generating reports in Jenkins](#output)
+The naming convention is that the test name is given by the name of the input file up to, but not including, the '.input' suffix. The source file should have the same name as the input file up to the first period. For example: the first interpolation test has the following files:
+- `interpolate_velocity_01.a.mpirun=4.input`
+- `interpolate_velocity_01.cpp` (which matches the name of the input file, up to the first period)
+- `interpolate_velocity_01.a.mpirun=4.output`
 
-* [Appendix: Alternative way to build googletest if CMake and/or libtool is unavailable](#appendix)
-## Dependencies #
-To run IBAMR's automated tests using `make gtest` or `make gtest-long` the [Google Test Framework](https://github.com/google/googletest) must be installed using the same compiler and compiler flags as the IBAMR project. 
+Another test which uses the same input file is
+- `interpolate_velocity_01.b.input`
+- `interpolate_velocity_01.cpp`
+- `interpolate_velocity_01.b.output`
 
-><font size=3>**Note:** The Google Test Framework is often referred to as **gtest**
+Extra information about each test is stored between periods in the input and output files: for example, for the first test above we run the program with four MPI processes and for the second we run with one MPI process.
 
-Discussion of why this is necessary can be found in [Google Test README](googletest/googletest/README.md).
+### requirements on tests
 
-In short, it is necessary to use the same compiler and same compiler flags as you will be using for your IBAMR build to avoid possibly aberrant runtime behavior.
-
-Below is an example of how you would build gtest as a user on an Linux system with all IBAMR dependencies already in place as outlined in the [IBAMR building wiki](https://github.com/IBAMR/IBAMR/wiki/Building). 
-
-This build technique requires `cmake` which is available through most package managers. Additionally users can find pre-compiled binaries and instructions for building from source at [Cmake project's install page](https://cmake.org/install/). 
-
-*If you would like to build googletest using only the autotools, please refer to the appendix at the end of this document.*
-
+Each input file should contain the following section:
 ```
-cd $HOME/sfw/linux/
-git clone https://github.com/google/googletest.git googletest
-cd googletest
-
-cmake CMakeLists.txt \
--DBUILD_GMOCK=ON \
--DBUILD_GTEST=OFF \
--DCMAKE_CXX_COMPILER=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicxx \
--DCMAKE_CXX_FLAGS=-Wall \
--DCMAKE_C_COMPILER=$HOME/sfw/linux/openmpi/1.10.2/bin/mpicc \
--DCMAKE_C_FLAGS=-Wall \
--DCMAKE_INSTALL_PREFIX=$HOME/sfw/linux/googletest/ \
--Dgtest_build_tests=ON \
--Dgmock_build_tests=ON \
--Dgtest_build_samples=ON
-
-make 
-make test
-make install
-```
-
-> You should set `DC_MAKE_CXX_COMPILER`, `DCMAKE_C_COMPILER`, `DCMAKE_C_FLAGS` and `DCMAKE_CXX_FLAGS` to the same values as you have build IBAMR with. You can see your most recent options by looking looking at the `config.log` in your IBAMR build directory.
-
-Once the gtest library is installed, IBAMR must be configured with the LDFLAGS variable pointing to it. i.e. add 
-
->```--enable-gtest --with-gtest=$HOME/sfw/linux/googletest ```
-
-to your `configure` invocation.
-
-
-## How to run the tests ##
-
-Once the gtest library is installed and IBAMR is configured properly, all the tests can be run by invoking `make gtest` or `make gtest-long` in the root build directory. 
-
-#### `make gtest` vs. `make gtest-all` ####
-* `make gtest` is intended as a smoke test/sanity check that can be run in less than ten minutes on an average machine used for development (assuming the tests are already compiled). 
-
-* `make gtest` compiles a selection of 2D and 3D tests, and of these selected only runs the 2D tests.
-
-*  `make gtest-all` compiles and runs every single test (2D and 3D) and takes a significant amount of time (exact runtime depends on your system resources).
-
-## Running Individual Tests ##
-
-Each test currently included in the library is based off of example applications and uses the same source code as the examples, but runs the simulation from within a gtest application and analyzes the results. To run an individual test, navigate to the example of interest and run `make gtest` from the command line to compile the test. Then the application can be run with `./test2d input2d.test` or `./test3d input3d.test` from the command line .
-
-## Interpreting Results ##
-
-Every gtest application included in the IBAMR library returns a result indicating whether or not the example runs.
-
-Below is output from an individual test application:
-
-```
-[==========] Running 7 tests from 1 test case.
-[----------] Global test environment set-up.
-[----------] 7 tests from IBFE_explicit_ex0_2d
-[ RUN      ] IBFE_explicit_ex0_2d.example_runs
-[       OK ] IBFE_explicit_ex0_2d.example_runs (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.u_L1Norm
-[       OK ] IBFE_explicit_ex0_2d.u_L1Norm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.u_L2Norm
-[       OK ] IBFE_explicit_ex0_2d.u_L2Norm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.u_MaxNorm
-[       OK ] IBFE_explicit_ex0_2d.u_MaxNorm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.p_L1Norm
-[       OK ] IBFE_explicit_ex0_2d.p_L1Norm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.p_L2Norm
-[       OK ] IBFE_explicit_ex0_2d.p_L2Norm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.p_MaxNorm
-[       OK ] IBFE_explicit_ex0_2d.p_MaxNorm (0 ms)
-[----------] 7 tests from IBFE_ex0_2d (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 7 tests from 1 test case ran. (1 ms total)
-[  PASSED  ] 7 tests.
-```
-
-Notice that each test name follows the convention:
-`NAME_OF_TEST_APPLICATION.NAME_OF_TEST`
-
-**Example interpretation 1:**
-```
-[ RUN      ] IBFE_explicit_ex0_2d.example_runs
-[       OK ] IBFE_explicit_ex0_2d.example_runs (0 ms)
-```
-The first part of the test name indicates that the test was of the application found in examples/IBFE/explicit/ex0.
-The second part of the name, "example_runs", indicates that the test is simply reporting back if the example was able to execute without any runtime errors.
-
-**Example interpretation 2:**
-```
-[ RUN      ] IBFE_explicit_ex0_2d.u_MaxNorm
-[       OK ] IBFE_explicit_ex0_2d.u_MaxNorm (0 ms)
-[ RUN      ] IBFE_explicit_ex0_2d.p_L1Norm
-[       OK ] IBFE_explicit_ex0_2d.p_L1Norm (0 ms)
-```
-
-Again, the first part of the test names indicates that the tests were of the application found in examples/IBFE/explicit/ex0.
-
-Here the test `u_MaxNorm` is observing whether or not the test application's "Max Norm" (also known as the infinity norm) of the velocity is within an acceptable margin of error from an analytical or laboratory result. 
-
-The second test is performing a similar calculation except this time with the L1 norm of the pressure.
-
-#### Notation ####
-
-**L1_Norm**: The one-norm (also known as the L1-norm, `1 norm, or mean norm)  is defined as the sum of the absolute values of its components.
-
-**L2_Norm**:  The two-norm (also known as the L2-norm, 2-norm, mean-square norm, or least-squares norm) is defined as the square root of the sum of the squares of the absolute values of its components.
-
-**MaxNorm**:  The infinity norm (also known as the L∞-norm, `∞-norm, max norm, or uniform norm) is defined as the maximum of the absolute values of its
-components.
-
-## Adding tests to existing applications ##
-
-Adding new tests to examples with existing gtest applications, for example to `$IBAMR_DIR/examples/IBFE/explicit/ex1/`, can be done by adding tests to the `test_main.cpp` file in that directory following the pattern:
-
-```
-TEST(TEST_CASE_NAME, your_unique_test_name_here) {
-	// do stuff
-	// make some assertions
+Main {
+// ...
+   log_file_name               = "output"
+   log_all_nodes               = FALSE
+// ...
 }
 ```
+that is, the test runner assumes that all output goes to a file simply named `output`. The test runner will compare this file to the provided output file to determine whether a test passed or failed.
 
-Many types  of assertions are available and are well documented in the [Google Test Primer](https://github.com/google/googletest/blob/master/googletest/docs/Primer.md) and the [Google Test Advanced Guide](https://github.com/google/googletest/blob/master/googletest/docs/AdvancedGuide.md).
+The intent of this is the following: rather than assertion-based testing, one can output a bunch of data (norms, computed volumes, etc) to a log file. We compare those values (possibly hundreds of lines of output) against a known log file to determine whether or not the test has passed.
 
-If you desire to collect additional data from the example, it is suggested you pass a reference to the object that you'd like to test to the example. An example of this can be found in:
-`$IBAMR_DIR/examples/IBFE/explicit/ex0/test_main.cpp `.
+### writing a simple test
 
-Any setup that should be shared between all tests can be performed in the `main( )` method in test_main.cpp before the call to `return RUN_ALL_TESTS(  );`.
-
+One can write a very simple test that just prints 'hello, world' to the screen with the following files:
+- `hello_world.input`: a blank input file. We don't necessarily need to ever read the input file, but it does need to exist to identify a test.
+- `hello_world.cpp`: source code. In this case
 ```cpp
-int main( int argc, char** argv ) {
-     /* these lines processes any command line arguments to googletest 
-      * and then prepare to hand the remaining arguments that were not
-      * valid googletest arguments to the example 
-      */
-    testing::InitGoogleTest( &argc, argv );
-    ex_argc = argc;
-    ex_argv = argv; 
+#include <fstream>
 
-	// this line runs the simulation returns true if no run-time errors occur
-    ex_runs = run_example(ex_argc, ex_argv);
-    
-    /* All tests have access to anything declared or manipulated here, 
-     * as the tests themselves are actually run within this main method
-     * upon the invocation of RUN_ALL_TESTS( )
-     */
-    
-    return RUN_ALL_TESTS( );
+int main()
+{
+    std::ofstream out("output");
+    out << "hello, world\n";
 }
 ```
-## Creating new test applications ##
-
-The essential elements to setting up your new google test application are:
-
+again, it doesn't matter if we ever use `AppInitializer` or not: all that matters is that the relevant test output is stored in a file `output` created in the working directory of the executed test.
+- `hello_world.output`: known test output. In this case
 ```
-// test_main.cpp
-#include <gtest/gtest.h>
-//#include "your class/header etc. here"
-
-//function prototypes, variable declarations
-// example:
-static const double REL_ERROR = 1.0e-8;
-
-// Set names of test based on if compiled with 2D or 3D libraries
-#if (NDIM == 2)
-#define TEST_CASE_NAME name_of_class_2d
-#endif
-#if (NDIM == 3)
-#define TEST_CASE_NAME name_of_class_3d
-#endif
-
-
-int main( int argc, char** argv ) {
-    testing::InitGoogleTest( &argc, argv );
-
-    // any shared objects or data that will be refered to 
-    // within individual test cases
-    // can be created or calculated here
-   
-    return RUN_ALL_TESTS( );
-}
-
+hello, world
 ```
-
-If you would like to contribute your tests to IBAMR, please ensure that functionality of any other make targets do not require the user to have gtest enabled, i.e. all applications that rely on google test should be made using the `make gtest` target.
-```
-## Makefile.am
-## Process this file with automake to produce Makefile.in
+Once the test is written we need to add the executable to the `Makefile.am` file in the relevant test subdirectory. Suppose we wanted to add our new test to the `IBTK` tests. The current makefile is
+```make
 include $(top_srcdir)/config/Make-rules
 
-GTEST_DRIVER   = test_main.cpp
+EXTRA_PROGRAMS = elem_hmax_01 elem_hmax_02 mpi_type_wrappers
 
-GTESTS   =
-EXTRA_PROGRAMS =
-if LIBMESH_ENABLED
-if SAMRAI2D_ENABLED
-if GTEST_ENABLED
-GTESTS   += test2d
-endif
-EXTRA_PROGRAMS += $(GTESTS)
-endif
-endif
+elem_hmax_01_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=2
+elem_hmax_01_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+elem_hmax_01_SOURCES = elem_hmax_01.cpp
 
-test2d_CXXFLAGS = $(main2d_CXXFLAGS)
-test2d_LDADD = $(main2d_LDADD)
-test2d_SOURCES = $(GTEST_DRIVER)
+elem_hmax_02_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=3
+elem_hmax_02_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+elem_hmax_02_SOURCES = elem_hmax_02.cpp
 
-if GTEST_ENABLED
-gtest: $(GTESTS)
+mpi_type_wrappers_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=2
+mpi_type_wrappers_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+mpi_type_wrappers_SOURCES = mpi_type_wrappers.cpp
 
-else
-gtest:
-	@echo "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-	@echo " To run tests, Google Test Framework must be enabled.                "
-	@echo " Configure IBAMR with additional options:                            "
-	@echo "                      --enable-gtest --with-gtest=path               "
-	@echo "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
-endif
+tests: $(EXTRA_PROGRAMS)
+	if test "$(top_srcdir)" != "$(top_builddir)" ; then \
+	  ln -L -f -s $(srcdir)/*input $(PWD) ; \
+	  ln -L -f -s $(srcdir)/*output $(PWD) ; \
+	fi ;
+.PHONY: tests
+````
+
+we would add our new test as a new executable by changing this to
+```make
+include $(top_srcdir)/config/Make-rules
+
+EXTRA_PROGRAMS = elem_hmax_01 elem_hmax_02 mpi_type_wrappers hello_world # *
+
+elem_hmax_01_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=2
+elem_hmax_01_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+elem_hmax_01_SOURCES = elem_hmax_01.cpp
+
+elem_hmax_02_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=3
+elem_hmax_02_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+elem_hmax_02_SOURCES = elem_hmax_02.cpp
+
+mpi_type_wrappers_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=2
+mpi_type_wrappers_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS)
+mpi_type_wrappers_SOURCES = mpi_type_wrappers.cpp
+
+hello_world_CXXFLAGS = $(AM_CXXFLAGS) -DNDIM=2 # *
+hello_world_LDADD = $(IBAMR_LDFLAGS) $(IBAMR2d_LIBS) $(IBAMR_LIBS) # *
+hello_world_SOURCES = hello_world.cpp # *
+
+tests: $(EXTRA_PROGRAMS)
+	if test "$(top_srcdir)" != "$(top_builddir)" ; then \
+	  ln -L -f -s $(srcdir)/*input $(PWD) ; \
+	  ln -L -f -s $(srcdir)/*output $(PWD) ; \
+	fi ;
+.PHONY: tests
 ```
+where lines ending with `# *` are new (of course, adding that comment to the real make file is not necessary, but it helps us see the changes here). As usual, one will need to run `autoreconf` after changing an automake file.
 
-## Output ##
-By default, the gtest applications will only output to stdout.
+The rest of the test infrastructure looks in subdirectories of `tests` for input and output files: there is no need to record any more information than the compilation instructions for the test executable.
 
-The **`$GTEST_OUTPUT`** environment variable is available to make the gtest applications generate xml reports of test results. Its behavior is detailed in [the advanced guide to gtest](https://github.com/google/googletest/blob/48ee8e98abc950abd8541e15550b18f8f6cfb3a9/googletest/docs/V1_7_AdvancedGuide.md#generating-an-xml-report). 
+### adding a new test directory
 
-In short,
+One can add new test directories in the normal way: simply add it to the end of `AC_CONFIG_FILES` in `configure.ac`. New directories should be structured in the same way as `tests/IBTK/`: take a look at `tests/IBTK/Makefile.am` to see how to do it.
 
-> To generate the XML report, set the `GTEST_OUTPUT` environment variable or the `--gtest_output` flag to the string `"xml:_path_to_output_file_"`, which will create the file at the given location. You can also just use the string `"xml"`, in which case the output can be found in the `test_detail.xml` file in the current directory.
+### actually running tests
 
-This is especially useful when using the [JUnit plugin for Jenkins](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin) which knows how to parse these xml files. 
+*note*: the test runner requires `numdiff` and python 3.5 or newer to run.
 
-The following is a build script for a job running tests and reporting the results using the [JUnit plugin](https://wiki.jenkins-ci.org/display/JENKINS/JUnit+Plugin):
-```bash
-export HOME=/srv/sfw
-export BOOST_ROOT=$HOME/linux/boost/1.61.0
-export PETSC_ARCH=linux-debug
-export PETSC_DIR=$HOME/petsc/3.7.2
-export GTEST_OUTPUT="xml:$WORKSPACE/"
-export SAMRAI_DIR="$HOME/samrai/2.4.4/linux-debug"
-rm -rf *.xml
-./.jenkins_quicktest
-
+At the current time one needs to inform `configure` about the `numdiff` and `mpiexec` executables in order to run the test suite. This can be done by providing them as arguments to configure, e.g.,
+```shell
+../configure MPIEXEC=$MPIEXECBIN                                       \
+             NUMDIFF=$NUMDIFFBIN                                       \
+             # other configure flags go here...
 ```
+where `MPIEXECBIN` and `NUMDIFFBIN` are paths to both executables.
 
-With this set, all test results will be amalgamated into one report the the plugin can use to determine the build status and generate graphical reports in the job view. Old test results must be removed at the beginning of each build in order to avoid cluttering up the workspace.
-
-> _**Note:**_`$WORKSPACE` *is one of the [environment variable is available from Jenkins](https://wiki.jenkins-ci.org/display/JENKINS/Building+a+software+project#Buildingasoftwareproject-JenkinsSetEnvironmentVariables) and resolves to the absolute path to the workspace*
-
-## APPENDIX ##
-### How to build libgtest without cmake or libtool ###
-This method is not recommended, but possible.
-
-Building libgtest with cmake method is preferable, as it is the currently maintained build system for the Google Test Framework. However, there are are autotools scripts available in the interior googletest directory. 
-
-If you do not have `cmake` available and do not wish to install it, here is an example of how you might build libgtest using the autotools:
-
-First, download the googletest repository from git:
+One can compile all test executables by running
 ```
-cd $HOME/sfw/linux/
-git clone https://github.com/google/googletest.git googletest
-cd googletest
+make tests
 ```
+inside the IBAMR build directory. This command will also create symbolic links in the build directory to all known test input and output files.
 
-IBAMR configure is expecting a static library (a library with ".a" file ending), but the googletest Makefile.am creates ["libtool libraries"](http://stackoverflow.com/questions/1238035/what-are-libtools-la-file-for). 
+This command also generates a small configuration file `attest.conf` which contains default settings for `attest`. These settings are overridden by any flags passed to the `attest` executable.
 
-So you must go into the Makefile.am and change everything that says **something like**:
+### running the test suite
+
+after compiling the tests via, e.g., `make -j24 tests`, one can run the tests by invoking `attest`:
 ```
-lib_LTLIBRARIES = lib/libgtest.la lib/libgtest_main.la
-
-lib_libgtest_la_SOURCES = src/gtest-all.cc
+attest
 ```
-**to** 
+`attest` will automatically locate tests (defined by the input file, executable, and output file triples) and run them. One can executable `attest` in parallel by running, e.g.,
 ```
-lib_LIBRARIES = lib/libgtest.a lib/libgtest_main.a
-
-lib_libgtest_a_SOURCES = src/gtest-all.cc
-
+attest -j8
 ```
-
-This example is representative but not exhaustive. There are several more occurrences where you must replace `LTLIBRARIES` with `LIBRARIES` and switch `la` to `a`.
-
+to use 8 cores. One can execute a subset of all tests with the `-R` flag:
 ```
-cd $HOME/sfw/linux
-cd $HOME/sfw/linux/
-git clone https://github.com/google/googletest.git googletest
-cd googletest/googletest
-
-autoreconf --force --verbose --install -I config -I m4
-./configure CXXFLAGS=-Wall FCFLAGS=-Wall CC="ccache $HOME/linux/openmpi/1.10.2/bin/mpicc" CXX="ccache $HOME/linux/openmpi/1.10.2/bin/mpicxx" FC=$HOME/linux/openmpi/1.10.2/bin/mpif90 CPPFLAGS=-DOMPI_SKIP_MPICXX
-
-make
-``` 
-
-Now there should be a header at the path: 
-
-`$HOME/sfw/linux/googletest/googletest/include/gtest/gtest.h`
- 
- and a static library at the path:
- 
- `$HOME/sfw/linux/googletest/googletest/lib/libgtest.a`.
-
-Now, when configuring with IBAMR you will provide this inner directory to configure:
- `--enable-gtest --with-gtest=$HOME/sfw/linux/googletest/googletest`
-
+attest -j8 -R hmax
+```
+will only run tests whose file name includes `hmax`.
