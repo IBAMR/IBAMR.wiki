@@ -178,14 +178,14 @@ This command also generates a small configuration file `attest.conf` which conta
 
 after compiling the tests via, e.g., `make -j24 tests`, one can run the tests by invoking `attest`:
 ```
-attest
+./attest
 ```
 `attest` will automatically locate tests (defined by the input file, executable, and output file triples) and run them. One can executable `attest` in parallel by running, e.g.,
 ```
-attest -j8
+./attest -j8
 ```
 to use 8 cores. One can execute a subset of all tests with the `-R` flag:
 ```
-attest -j8 -R hmax
+./attest -j8 -R hmax
 ```
 will only run tests whose file name includes `hmax`.
