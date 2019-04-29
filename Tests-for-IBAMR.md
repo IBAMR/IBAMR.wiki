@@ -57,6 +57,21 @@ that is, the test runner assumes that all output goes to a file simply named `ou
 
 The intent of this is the following: rather than assertion-based testing, one can output a bunch of data (norms, computed volumes, etc) to a log file. We compare those values (possibly hundreds of lines of output) against a known log file to determine whether or not the test has passed.
 
+*Important*: the number of solver iterations is usually not a stable quantity: small changes to the library may, for example, cause the number of iterations to change from 5 to 6 while the residual changes only by a very small amount. We recommend disabling logging iteration counts inside `IBHierarchyIntegrator` by writing, for example,
+```
+IBHierarchyIntegrator {
+   start_time          = START_TIME
+   end_time            = END_TIME
+   grow_dt             = GROW_DT
+   num_cycles          = NUM_CYCLES
+   regrid_cfl_interval = REGRID_CFL_INTERVAL
+   dt_max              = DT
+   error_on_dt_change  = ERROR_ON_DT_CHANGE
+   enable_logging      = ENABLE_LOGGING
+   enable_logging_solver_iterations = FALSE
+}
+```
+
 ### writing a simple test
 
 One can write a very simple test that just prints 'hello, world' to the screen with the following files:
