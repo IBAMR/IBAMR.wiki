@@ -17,7 +17,19 @@ A straightforward way to debug MPI codes is to simply launch GDB with `mpirun`:
 Other terminal emulators, such as `konsole`, can be used above instead of `xterm`. This approach will pop-up four new windows with four copies of GDB running (one for each MPI process).
 
 # Strategy 2: run with valgrind
-valgrind can also be used when running a program over an MPI network, though it is a bit tricky. Valgrind needs to replace some MPI libraries with its own implementation to work correctly, so its own MPI wrappers must be loaded with the `LD_PRELOAD` environment variable to work correctly. A real example of a shell script that does this the following:
+Valgrind is a program that executes other programs in a simulated environment. Valgrind is very good at finding memory-related bugs (such as freeing the same block of memory twice or reading uninitialized memory). One can execute a program with valgrind in the following way:
+```
+valgrind ./executable exec.input
+```
+Thats it: no recompilation needed.
+
+Valgrind can also generate information on where a program spends most of its time:
+```
+valgrind --tool=callgrind ./executable exec.input
+```
+here valgrind will generate a report showing how many instructions (and how much estimated wall time) was used in each function. KcacheGrind is a good way to visualize the output.
+
+Valgrind can also be used when running a program over an MPI network, though it is a bit tricky. Valgrind needs to replace some MPI libraries with its own implementation to work correctly, so its own MPI wrappers must be loaded with the `LD_PRELOAD` environment variable to work correctly. A real example of a shell script that does this the following:
 ```bash
 #!/bin/bash
 PREFIX=/not_backed_up/drwells/spack/opt/spack/linux-ubuntu16.04-x86_64/gcc-8.2.0/valgrind-3.14.0-qvjiq77owndyxfjkiy3u3tfhefocpzm5
