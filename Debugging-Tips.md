@@ -12,7 +12,7 @@ Removing extra code will make the bug more obvious (even if we are still using a
 # Strategy 1: run a debugger in parallel
 A straightforward way to debug MPI codes is to simply launch GDB with `mpirun`:
 ```
-  mpirun -np 4 xterm -e gdb --args ./my_executable ./my_input_file
+  mpirun -np 4 xterm -e gdb --args ./my_executable
 ```
 Other terminal emulators, such as `konsole`, can be used above instead of `xterm`. This approach will pop-up four new windows with four copies of GDB running (one for each MPI process).
 
