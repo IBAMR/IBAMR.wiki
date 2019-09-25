@@ -85,7 +85,7 @@ A new test consists of three files:
    `.output` instead of `.input`.
 
 The naming convention is that the test name is given by the name of the input
-file up to, but not including, the '.input' suffix. The source file should have
+file up to, but not including, the `.input` suffix. The source file should have
 the same name as the input file up to the first period. For example: the first
 interpolation test has the following files:
 - `interpolate_velocity_01.a.mpirun=4.input`
