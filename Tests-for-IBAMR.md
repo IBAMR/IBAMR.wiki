@@ -100,10 +100,21 @@ Another test which uses the same input file is
 
 Note that these tests have the same source file (and will therefore use the same
 executable): one way to add new tests is to simply add new input and output
-files for existing test executables. Extra information about each test is stored
-between periods in the input and output files: for example, for the first test
-above we run the program with four MPI processes and for the second we run with
-one MPI process.
+files for existing test executables.
+
+### sending information to `attest` about a test
+Some test-specific options in `attest` can be set by storing data between periods
+in the input and output files. `attest` currently supports two arguments supplied
+in this way:
+1. Tests can be executed with `mpirun` by supplying `.mpirun=X.` in the file names.
+For example, the test corresponding to`interpolate_velocity_01.a.mpirun=4.input`
+and `interpolate_velocity_01.a.mpirun=4.output` will be run with 4 MPI processes.
+2. Tests can be run and then started again from some previously generated checkpoint
+by specifiying `.restart=X.` in the file names. For example, the test with input file
+`explicit_ex4_2d.restart=50.input` will be run to completion and then started a second
+time with the additional command-line arguments of `./restart/` and `50` to indicate
+that there is restart data in the `./restart/` directory and that we should resume at
+checkpoint `50`.
 
 ### requirements on tests
 
